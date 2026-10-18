@@ -1,0 +1,14 @@
+{
+  "name": "deepseek-1017-deck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DeepSeek 1017 掀翻底牌 — 非官方、可交互的 HTML PPT，支持打包为单文件",
+  "scripts": {
+    "build": "node build.js",
+    "build:single": "node build.js",
+    "preview": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

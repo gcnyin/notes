@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1017 · 掀翻底牌 —— DeepSeek V4.1-Flash-1017 非官方视觉复盘</title>
+<meta name="description" content="一份关于 DeepSeek V4.1-Flash-1017 的非官方视觉复盘：77.0 分、1.6 元一个任务、开源与工具链，以及国内大模型竞争规则的变化。">
+<meta name="theme-color" content="#F4EFE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23133FE8'/%3E%3Cpath d='M82 35c-2-1-3 1-4 2-3 3-6 5-11 4-7 0-13 2-18 8-1-6-5-9-10-11-3-1-6-3-7-6-1-1-2-3-4-2-2 0-2 2-3 3-2 5-3 9-3 15 0 11 5 19 14 25 15 10 34 7 44-7 6-8 9-19 7-29-1-2-3-2-5-3z' fill='%23F4EFE3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-lum="light">
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="whale-mark" viewBox="0.163 1.75 26.634 19.6">
+    <path d="M26.5174 3.39471C26.235 3.2567 26.1137 3.52006 25.9487 3.65346C25.8923 3.69659 25.8446 3.75294 25.7969 3.80469C25.3846 4.24516 24.9027 4.53439 24.2737 4.49989C23.3536 4.44814 22.5682 4.73737 21.8735 5.44119C21.7258 4.57349 21.2353 4.0554 20.4889 3.72304C20.0985 3.55054 19.7034 3.37746 19.4297 3.00197C19.2388 2.73459 19.1865 2.43673 19.091 2.14289C19.0301 1.96579 18.9697 1.78466 18.7656 1.75418C18.5442 1.71968 18.4574 1.90541 18.3705 2.06067C18.0232 2.69549 17.8887 3.39471 17.9019 4.10313C17.9324 5.6965 18.6051 6.96556 19.9421 7.86834C20.0939 7.97184 20.133 8.07535 20.0852 8.22658C19.9938 8.53766 19.8857 8.83955 19.7903 9.15063C19.7293 9.34901 19.6384 9.39271 19.4257 9.30588C18.692 8.9994 18.0583 8.54571 17.4982 7.99772C16.5477 7.07827 15.6881 6.06336 14.6162 5.26869C14.3644 5.08296 14.1125 4.91045 13.8521 4.746C12.7584 3.68394 13.9952 2.81164 14.2816 2.70814C14.5812 2.60003 14.3857 2.22857 13.4179 2.23317C12.4502 2.2372 11.5646 2.56151 10.4359 2.99335C10.2708 3.05832 10.0972 3.10547 9.91951 3.14457C8.8954 2.95022 7.83162 2.90709 6.72069 3.03245C4.62877 3.26533 2.95777 4.25436 1.72954 5.94261C0.254043 7.97184 -0.0932678 10.2777 0.33167 12.6824C0.778458 15.2171 2.07225 17.3153 4.06008 18.9558C6.12152 20.6567 8.49577 21.4905 11.2047 21.3306C12.8498 21.2358 14.6812 21.0155 16.7473 19.2669C17.2682 19.5262 17.8151 19.6297 18.7219 19.7074C19.4205 19.7723 20.0933 19.6729 20.6143 19.5648C21.4302 19.3923 21.3739 18.6367 21.0789 18.4981C18.6874 17.3843 19.2124 17.8374 18.7351 17.4706C19.9501 16.033 21.8063 13.4776 22.379 9.99821C22.4353 9.61409 22.5072 9.073 22.4986 8.76192C22.494 8.57216 22.5377 8.49856 22.7545 8.47671C23.3536 8.40771 23.935 8.24383 24.4692 7.94999C26.0188 7.10357 26.6439 5.71318 26.7911 4.04678C26.8129 3.79204 26.7865 3.52869 26.5174 3.39471ZM13.0143 18.3946C10.6964 16.5724 9.5722 15.9726 9.10816 15.9985C8.67402 16.0244 8.75222 16.5212 8.84768 16.8449C8.94773 17.1646 9.07768 17.3849 9.25996 17.6655C9.38589 17.8512 9.47272 18.1272 9.13404 18.3348C8.38766 18.7965 7.08985 18.1796 7.0289 18.1491C5.51833 17.2595 4.25559 16.0853 3.36546 14.4793C2.50581 12.9337 2.0067 11.2753 1.92447 9.50542C1.90262 9.07818 2.02855 8.92695 2.45406 8.84932C3.01413 8.74582 3.59144 8.72397 4.15093 8.80619C6.51656 9.15178 8.53027 10.2092 10.2185 11.8848C11.1822 12.8388 11.9114 13.979 12.6623 15.0929C13.461 16.2757 14.3201 17.4027 15.4144 18.3268C15.8008 18.6505 16.109 18.8966 16.404 19.0783C15.5144 19.1778 14.0297 19.1991 13.0143 18.3958V18.3946ZM14.1252 11.2489C14.1252 11.0591 14.277 10.9079 14.4679 10.9079C14.511 10.9079 14.5501 10.9165 14.5852 10.9292C14.6329 10.9464 14.6766 10.9723 14.7111 11.0114C14.7721 11.0718 14.8066 11.158 14.8066 11.2489C14.8066 11.4386 14.6548 11.5899 14.4639 11.5899C14.273 11.5899 14.1252 11.4386 14.1252 11.2489ZM17.5759 13.0188C17.3545 13.1096 17.1331 13.1873 16.9203 13.1959C16.5903 13.2131 16.2303 13.0791 16.0348 12.9153C15.7312 12.6605 15.5139 12.5179 15.423 12.0734C15.3839 11.8837 15.4057 11.5899 15.4402 11.4214C15.5185 11.0585 15.4316 10.8257 15.1757 10.614C14.9676 10.4415 14.7025 10.3938 14.4115 10.3938C14.3029 10.3938 14.2034 10.3461 14.1292 10.3076C14.0079 10.2472 13.9078 10.096 14.0033 9.91023C14.0338 9.84985 14.1815 9.70322 14.216 9.67734C14.6111 9.45251 15.0665 9.52612 15.488 9.6946C15.8784 9.85445 16.174 10.1477 16.5989 10.5623C17.033 11.0631 17.1112 11.2011 17.3585 11.5772C17.554 11.871 17.7317 12.1729 17.8536 12.5185C17.9272 12.7341 17.8317 12.9107 17.5759 13.0188Z"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 015.1.7c0 1.8-2.6 2.2-2.6 3.8M12 17.2v.1"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M5 10v4h3l4 4V6L8 10H5z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6M19 6c2.7 3.2 2.7 8.8 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M5 10v4h3l4 4V6L8 10H5z"/><path d="M16 10l5 5M21 10l-5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.9-5 4.7 1.3 6.8-6.1-3.4-6.1 3.4L7.2 13.9 2.2 9.2l6.9-.9L12 2z"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></symbol>
+</svg>
+
+<canvas id="ambient" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+  <header class="hud">
+    <button class="brand" id="brandWhale" type="button" aria-label="点击鲸鱼图标，打开小鲸窗" data-open-mini>
+      <span class="brand__mark"><svg class="whale"><use href="#whale-mark"/></svg><i></i></span>
+      <span class="brand__text"><b>DEEPSEEK 1017</b><em>FIELD NOTES / 非官方复盘</em></span>
+    </button>
+    <div class="hud__chapter"><span id="chapterNo">00</span><span class="hud__rule"></span><span id="chapterName">封面</span></div>
+    <div class="hud__tools">
+      <button class="icon-btn" id="btnSound" type="button" aria-label="打开音效" aria-pressed="false" data-tip="音效 M"><svg><use href="#i-mute"/></svg></button>
+      <button class="icon-btn" id="btnOverview" type="button" aria-label="打开目录" data-tip="目录 O"><svg><use href="#i-grid"/></svg></button>
+      <button class="icon-btn" id="btnFullscreen" type="button" aria-label="全屏" data-tip="全屏 F"><svg><use href="#i-expand"/></svg></button>
+      <button class="icon-btn" id="btnHelp" type="button" aria-label="帮助" data-tip="帮助 ?"><svg><use href="#i-help"/></svg></button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+    <!-- 01 COVER -->
+    <section class="slide slide--cover" data-theme="cream" data-chapter="00 / 封面" data-title="封面" data-kicker="掀翻底牌">
+      <div class="cover-bg" aria-hidden="true">
+        <div class="cover-bg__disc"></div>
+        <div class="cover-bg__grid"></div>
+        <div class="cover-bg__asterisk">✳</div>
+        <div class="cover-bg__ring"></div>
+        <div class="cover-bg__word">1017</div>
+        <div class="cover-bg__tape">非官方<br>带主观滤镜</div>
+      </div>
+      <div class="slide__inner cover">
+        <div class="cover__topline">
+          <span class="mono-tag">2026.10.17 · HANGZHOU TIME</span>
+          <span class="mono-tag">一份很认真的视觉复盘</span>
+        </div>
+        <div class="cover__main">
+          <div class="cover__copy">
+            <p class="eyebrow" data-reveal style="--i:0"><i class="dot"></i>DEEPSEEK V4.1 · FLASH · 1017</p>
+            <h1 class="cover__title">
+              <span data-reveal style="--i:1">掀翻</span>
+              <span class="outline" data-reveal style="--i:2">国内大模型</span>
+              <span data-reveal style="--i:3">的底牌<span class="title-dot">*</span></span>
+            </h1>
+            <p class="cover__sub" data-reveal style="--i:4">不是更大的模型。是更便宜的「完成任务」。</p>
+            <div class="cover__cta" data-reveal style="--i:5">
+              <button class="btn btn--primary" id="btnStart" type="button">开始翻牌 <svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--ghost" type="button" data-open-mini>叫醒鲸鱼娘</button>
+            </div>
+            <p class="cover__hint" data-reveal style="--i:6">按 <kbd>→</kbd> 翻页 · <kbd>O</kbd> 看目录 · 鼠标滚轮也可以</p>
+          </div>
+          <div class="cover__side">
+            <div class="cover__bridge" aria-hidden="true">
+              <span>THE SHIFT / 计价单位</span>
+              <svg viewBox="0 0 230 96"><path d="M8 78 C52 12 132 16 203 44" fill="none" stroke="#101A36" stroke-width="2" stroke-dasharray="6 6"/><path d="M190 31 l17 13 -19 6" fill="#101A36"/></svg>
+              <div><b>到 ¥ / TASK</b></div>
+            </div>
+            <div class="hero-whale-wrap">
+              <button class="hero-whale" id="heroWhale" type="button" aria-label="点击官方鲸鱼图标，发出声呐">
+                <span class="sonar s1"></span><span class="sonar s2"></span><span class="sonar s3"></span>
+                <svg class="hero-whale__mark"><use href="#whale-mark"/></svg>
+                <span class="hero-whale__label">官方鲸鱼 · 点我</span>
+              </button>
+              <span class="hero-whale__sticker">CLICK<br>THE<br>WHALE</span>
+            </div>
+            <div class="cover__facts">
+              <div class="fact" data-reveal style="--i:4"><b>77.0<span>%</span></b><small>DeepSWE v1.1<br>Pass@1</small></div>
+              <div class="fact" data-reveal style="--i:5"><b><i>¥</i>1.6</b><small>每个任务<br>平均成本*</small></div>
+              <div class="fact" data-reveal style="--i:6"><b>MIT</b><small>权重开源<br>同日上线</small></div>
+            </div>
+            <p class="cover__note" data-reveal style="--i:7">* 官方性能—成本图中 max 档，约 1–2 元区间。不是报价单，是战报。</p>
+          </div>
+        </div>
+        <div class="cover__bottom">
+          <div class="ticker" aria-hidden="true"><div class="ticker__track">
+            <span>77.0 PASS@1</span><b>✦</b><span>¥1.6 / TASK</span><b>✦</b><span>MIT WEIGHTS</span><b>✦</b><span>SEARCH + FETCH API</span><b>✦</b><span>5 元 / 千次</span><b>✦</b><span>许愿式编程</span><b>✦</b><span>AGENT ERA</span><b>✦</b>
+            <span>77.0 PASS@1</span><b>✦</b><span>¥1.6 / TASK</span><b>✦</b><span>MIT WEIGHTS</span><b>✦</b><span>SEARCH + FETCH API</span><b>✦</b><span>5 元 / 千次</span><b>✦</b><span>许愿式编程</span><b>✦</b><span>AGENT ERA</span><b>✦</b>
+          </div></div>
+          <div class="cover__scroll">SCROLL / FLIP <span>↓</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 TIMELINE -->
+    <section class="slide slide--timeline" data-theme="sky" data-chapter="01 / 序幕" data-title="72 小时" data-kicker="先崩后发">
+      <div class="slide__inner">
+        <div class="slide-head">
+          <p class="kicker" data-reveal style="--i:0"><span>01</span> PRELUDE / 序幕</p>
+          <h2 class="slide-title" data-reveal style="--i:1">先宕机，再道歉，<br><em>然后上新。</em></h2>
+          <p class="lede" data-reveal style="--i:2">10 月 15 日到 17 日，DeepSeek 用 72 小时完成了一次反常的发布节奏：先让全网等，再让全网猜，最后把东西放上桌。</p>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__track">
+            <button class="tl-card" type="button" data-tl="1" aria-expanded="false" data-reveal style="--i:2">
+              <span class="tl-card__tag">DAY 0 · 10.15</span>
+              <span class="tl-card__time">08:11 — 13:04</span>
+              <strong>服务失联</strong>
+              <span class="tl-card__body">网页、App、API 集体「服务器繁忙」。热搜先到，模型没到。</span>
+              <span class="tl-card__metric">≈ 5<span>小时</span></span>
+              <span class="tl-card__more">10 月 15 日 08:11—13:04，API 服务故障；客户端约 13:00 恢复。官方随后启动稳定性排查。</span>
+              <span class="tl-card__click">点击展开 +</span>
+            </button>
+            <button class="tl-card tl-card--alt" type="button" data-tl="2" aria-expanded="false" data-reveal style="--i:3">
+              <span class="tl-card__tag">DAY 0.5 · 10.15</span>
+              <span class="tl-card__time">傍晚 · 一封道歉</span>
+              <strong>先赔一笔</strong>
+              <span class="tl-card__body">10.8—10.14 的 API 消耗金额，以赠金形式全额返还。宕机补偿，成了发布前的预告片。</span>
+              <span class="tl-card__metric">100<span>% 返还</span></span>
+              <span class="tl-card__more">按账号 7 日内（10.8—10.14）消耗金额全额返还赠金；有用户晒出超过 1000 元的补偿。</span>
+              <span class="tl-card__click">点击展开 +</span>
+            </button>
+            <button class="tl-card tl-card--hot" type="button" data-tl="3" aria-expanded="false" data-reveal style="--i:4">
+              <span class="tl-card__tag">DAY 2 · 10.17</span>
+              <span class="tl-card__time">大周末 · 直接上桌</span>
+              <strong>1017 上桌</strong>
+              <span class="tl-card__body">V4.1-Flash-1017 同步网页 / App / API；权重开源；Search &amp; Fetch 开放；Harness 0.2.1 适配。</span>
+              <span class="tl-card__metric">0<span>场发布会</span></span>
+              <span class="tl-card__more">更早之前，模型列表短暂出现「1017」、接口指纹变化，已经被蹲更新的网友提前发现。</span>
+              <span class="tl-card__click">点击展开 +</span>
+            </button>
+          </div>
+          <aside class="tl-aside" data-reveal style="--i:5">
+            <div class="note-paper">
+              <span class="note-paper__pin"></span>
+              <p>「大的要来了。」</p>
+              <small>—— 媒体转述宕机后网友的第一反应</small>
+              <b>3 天后，这句话被兑现。</b>
+            </div>
+            <button class="text-btn" type="button" id="replayTimeline"><svg><use href="#i-refresh"/></svg> 重播 72 小时</button>
+          </aside>
+        </div>
+        <div class="slide-foot">
+          <span class="foot-chip">发布前无预告</span>
+          <span class="foot-chip">补偿比发布会更先到</span>
+          <span class="foot-chip">日期即版本名</span>
+          <span class="foot-note">时间线据公开报道与官方通知整理。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 THESIS -->
+    <section class="slide slide--thesis" data-theme="lime" data-chapter="02 / 论点" data-title="坐标系" data-kicker="计价单位迁移">
+      <div class="slide__inner">
+        <div class="slide-head slide-head--row">
+          <div>
+            <p class="kicker" data-reveal style="--i:0"><span>02</span> THESIS / 论点</p>
+            <h2 class="slide-title" data-reveal style="--i:1">这不是版本号，<br><em>是坐标系搬家。</em></h2>
+          </div>
+          <p class="lede lede--side" data-reveal style="--i:2">「1017」是日期快照，不是参数量。真正被改写的是评价轴：从「每百万 token 多少钱」，变成「完成一个任务多少钱」。</p>
+        </div>
+        <div class="axis-grid">
+          <article class="axis-card axis-card--x" data-reveal style="--i:2">
+            <span class="axis-card__axis">X 轴 / 性能</span>
+            <b class="axis-card__num">77.0</b>
+            <h3>把 Flash 放进旗舰桌</h3>
+            <p>官方对比表里，DeepSWE、Automation、Agents' Last Exam、Apex 四项，1017 高于表内所有对手。</p>
+            <span class="axis-card__tag">4 项第一</span>
+          </article>
+          <article class="axis-card axis-card--y" data-reveal style="--i:3">
+            <span class="axis-card__axis">Y 轴 / 成本</span>
+            <b class="axis-card__num">¥1.6</b>
+            <h3>用「每任务」重新计价</h3>
+            <p>不是每百万 token 的标价，而是一个任务从开始到交付的平均花费。这个单位，更接近用户真正买的东西。</p>
+            <span class="axis-card__tag">max 档约 1–2 元</span>
+          </article>
+          <article class="axis-card axis-card--z" data-reveal style="--i:4">
+            <span class="axis-card__axis">Z 轴 / 开放性</span>
+            <b class="axis-card__num">MIT</b>
+            <h3>同日开源 + 工具链开放</h3>
+            <p>权重上 Hugging Face / ModelScope；自研 Search &amp; Fetch API 向公众开放；Harness 专项适配。模型不是孤岛。</p>
+            <span class="axis-card__tag">同一周末全部发生</span>
+          </article>
+          <article class="thesis-strip" data-reveal style="--i:5">
+            <span class="thesis-strip__old">旧问题：每百万 token 多少钱？</span>
+            <span class="thesis-strip__arrow">→</span>
+            <span class="thesis-strip__new">新问题：完成一个任务，要多少钱？</span>
+            <span class="thesis-strip__stamp">THE UNIT<br>CHANGED</span>
+          </article>
+        </div>
+        <div class="slide-foot">
+          <span class="foot-note">「掀翻」在这里是一个观察框架：指竞争指标的变化，不是对同行的胜负判决。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 COST -->
+    <section class="slide slide--cost" data-theme="cream" data-chapter="03 / 钩子" data-title="1.6 元" data-kicker="任务级成本">
+      <div class="slide__inner">
+        <div class="cost-layout">
+          <div class="cost-copy">
+            <p class="kicker" data-reveal style="--i:0"><span>03</span> THE HOOK / 最响的数字</p>
+            <h2 class="slide-title" data-reveal style="--i:1">77 分很响。<br><em>1.6 元更狠。</em></h2>
+            <p class="lede" data-reveal style="--i:2">分数证明它能打，价格证明它能让多少人真的用起来。DeepSeek 这次把「性能—成本」四个字，做成了第一叙事。</p>
+            <div class="cost-stat" data-reveal style="--i:3">
+              <div class="cost-stat__score"><b>77.0</b><span>%<br>最高 Pass@1</span></div>
+              <div class="cost-stat__plus">+</div>
+              <div class="cost-stat__price"><b><i>¥</i>1.6</b><span>/ 任务<br>max 档约 1–2 元</span></div>
+            </div>
+            <p class="cost-quote" data-reveal style="--i:4">旧版 max 档约 3–4 元一单。现在，更多任务通过，单子还更便宜。</p>
+            <div class="mini-stats" data-reveal style="--i:5">
+              <span><b>74.2% → 77.0%</b> 通过率</span>
+              <span><b>3–4 元 → 1–2 元</b> 每任务</span>
+              <span><b>更短</b> 输出与运行时间</span>
+            </div>
+          </div>
+          <div class="calc" data-reveal style="--i:3" id="costCalc">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <span>COST CALCULATOR / 算一笔账</span>
+              <span class="window-live">LIVE</span>
+            </div>
+            <div class="calc__body">
+              <div class="calc__headline">
+                <label for="taskRange">每天跑多少个任务？</label>
+                <output id="taskOut">1,000</output>
+              </div>
+              <input class="range" id="taskRange" type="range" min="0" max="100" value="50" step="1" aria-label="每天任务数量">
+              <div class="calc__scale"><span>10</span><span>100</span><span>1,000</span><span>10,000</span></div>
+              <div class="calc__compare">
+                <button class="chip is-on" type="button" data-compare="prev">对比上一代</button>
+                <button class="chip" type="button" data-compare="flagship">对比海外旗舰*</button>
+              </div>
+              <div class="calc__rows">
+                <div class="calc-row calc-row--hot">
+                  <span class="calc-row__dot"></span>
+                  <span class="calc-row__name">1017 <small>max 档</small></span>
+                  <b id="costA">¥1,600</b><i id="costAYear">¥58.4 万 / 年</i>
+                  <span class="calc-bar"><i id="barA" style="width:18%"></i></span>
+                </div>
+                <div class="calc-row">
+                  <span class="calc-row__dot"></span>
+                  <span class="calc-row__name" id="compareName">V4.1 Flash <small>旧版 max</small></span>
+                  <b id="costB">¥3,500</b><i id="costBYear">¥127.8 万 / 年</i>
+                  <span class="calc-bar"><i id="barB" style="width:40%"></i></span>
+                </div>
+              </div>
+              <div class="calc__save">
+                <span>一年差价</span>
+                <b id="savings">¥69.4 万</b>
+                <small>≈ <span id="coffee">34,700</span> 杯美式</small>
+              </div>
+              <p class="calc__foot">* 价格为任务级成本示意：1017 取 1.6 元 / 任务，上一代取 3.5 元，海外旗舰保守取 30 元。实际随任务、harness、重试次数变化。</p>
+            </div>
+          </div>
+        </div>
+        <div class="cost-switchline" data-reveal style="--i:6">
+          <span class="cost-switchline__tag">旧计价单位</span>
+          <b>¥ / 1M TOKENS</b>
+          <i>→</i>
+          <span class="cost-switchline__tag">新计价单位</span>
+          <b class="is-hot">¥ / TASK</b>
+          <em>THE UNIT<br>CHANGED</em>
+        </div>
+        <div class="slide-foot">
+          <span class="foot-chip">不是 token 单价</span>
+          <span class="foot-chip">是每个任务的实际花费</span>
+          <span class="foot-note">数据据官方性能—成本图与公开报道换算；仅表达量级关系。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 BENCHMARKS -->
+    <section class="slide slide--bench" data-theme="cobalt" data-chapter="04 / 记分牌" data-title="记分牌" data-kicker="Flash 打旗舰">
+      <div class="slide__inner">
+        <div class="slide-head slide-head--row">
+          <div>
+            <p class="kicker" data-reveal style="--i:0"><span>04</span> SCOREBOARD / 记分牌</p>
+            <h2 class="slide-title" data-reveal style="--i:1">一个 Flash，<br><em>打进旗舰局。</em></h2>
+            <p class="lede" data-reveal style="--i:2">官方对比表里，它不是全项第一。但在 Coding 和 Agent 这几张最值钱的牌桌上，它已经坐到了主位旁边。</p>
+          </div>
+          <div class="bench-summary" data-reveal style="--i:2">
+            <span>表内排名</span>
+            <b>4<span>项第一</span></b>
+            <small>DeepSWE / Automation<br>Agents' Last Exam / Apex</small>
+          </div>
+        </div>
+        <div class="bench" id="bench">
+          <div class="bench__tabs" role="tablist" aria-label="Benchmark 分类">
+            <button class="bench-tab is-active" type="button" role="tab" aria-selected="true" data-bench-tab="coding">编程 &amp; 工程 <span>04</span></button>
+            <button class="bench-tab" type="button" role="tab" aria-selected="false" data-bench-tab="agent">Agent <span>03</span></button>
+            <button class="bench-tab" type="button" role="tab" aria-selected="false" data-bench-tab="multi">多模态 / 知识 <span>04</span></button>
+            <span class="bench__hint">点击行，看这项在测什么</span>
+          </div>
+          <div class="bench__table" role="table" aria-label="官方 Benchmark 对比">
+            <div class="bench__thead" role="row">
+              <span class="bench-model bench-model--hero" role="columnheader" data-model="1017">DeepSeek<br><b>1017</b><i>NEW</i></span>
+              <span class="bench-model" role="columnheader">V4.1<br>Flash</span>
+              <span class="bench-model" role="columnheader">Kimi<br>K3</span>
+              <span class="bench-model" role="columnheader">GLM<br>5.3</span>
+              <span class="bench-model" role="columnheader">GPT<br>5.6-Sol</span>
+              <span class="bench-model" role="columnheader">Claude<br>Opus 5</span>
+            </div>
+            <div class="bench__body" id="benchBody"></div>
+          </div>
+          <div class="bench__desc" id="benchDesc"><span>HOVER A ROW</span>把鼠标放到任意一行，看看这项测试到底在考什么。</div>
+        </div>
+        <div class="bench-insights" data-reveal style="--i:4">
+          <div><span>最狠的一枪</span><b>DeepSWE 77.0</b><small>高于 GPT-5.6 Sol 与 Claude Opus 5</small></div>
+          <div><span>还没赢的桌</span><b>HLE 42.6 / Terminal 42.3</b><small>分别落后 Claude 13.7 / 9.5 分</small></div>
+          <div><span>读表提醒</span><b>官方自测</b><small>答案取决于 harness、任务集与评测口径</small></div>
+        </div>
+        <div class="slide-foot slide-foot--dark">
+          <span class="foot-chip foot-chip--dark">官方自测，非第三方</span>
+          <span class="foot-chip foot-chip--dark">* HLE 为文本子集</span>
+          <span class="foot-note">Terminal-Bench 4.0 用 Claude Code 框架；DeepSWE 用 mini-swe-v2；ZeroBench 为 Pass@5。数值取自官方对比表。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 FRONTIER -->
+    <section class="slide slide--frontier" data-theme="ice" data-chapter="05 / 前沿" data-title="斩杀线" data-kicker="性能—成本前沿">
+      <div class="slide__inner">
+        <div class="slide-head slide-head--row slide-head--tight">
+          <div>
+            <p class="kicker" data-reveal style="--i:0"><span>05</span> PARETO / 前沿</p>
+            <h2 class="slide-title" data-reveal style="--i:1">它没跑得更快。<br><em>它把终点线挪了。</em></h2>
+          </div>
+          <p class="lede lede--side" data-reveal style="--i:2">横轴是每个任务的平均费用，纵轴是 Pass@1。理想国在左上角。1017 把整条前沿向左上推，旧地图开始失效。</p>
+        </div>
+        <div class="frontier-layout">
+          <div class="plot-wrap" data-reveal style="--i:2">
+            <div class="plot" id="plot">
+              <div class="plot__axis plot__axis--y"><span>80</span><span>75</span><span>70</span><span>65</span><span>60</span><span>55</span></div>
+              <div class="plot__axis plot__axis--x"><span>¥1</span><span>¥2</span><span>¥5</span><span>¥10</span><span>¥30</span><span>¥100</span></div>
+              <div class="plot__grid"></div>
+              <div class="plot__ylab">Pass@1<br><small>越高越好 ↑</small></div>
+              <div class="plot__xlab">每任务平均费用 · 对数轴<br><small>越左越便宜 ←</small></div>
+              <div class="plot__budget" id="plotBudget"><span id="budgetTag">预算 ¥2</span></div>
+              <div class="plot__points" id="plotPoints"></div>
+              <svg class="plot__svg" id="plotSvg" aria-hidden="true"></svg>
+              <div class="plot__corner">理想国<br><span>更便宜 × 更能干</span></div>
+            </div>
+            <div class="plot-legend">
+              <button class="legend-chip is-on" type="button" data-model-filter="1017"><i class="dot dot--coral"></i>DeepSeek 1017</button>
+              <button class="legend-chip is-on" type="button" data-model-filter="old"><i class="dot dot--blue"></i>旧版 Flash</button>
+              <button class="legend-chip is-on" type="button" data-model-filter="rivals"><i class="dot dot--ink"></i>海外旗舰</button>
+              <span class="legend-note">位置为近似示意</span>
+            </div>
+          </div>
+          <aside class="frontier-side" data-reveal style="--i:3">
+            <div class="budget-card">
+              <div class="budget-card__top"><label for="budgetRange">你的单任务预算</label><output id="budgetOut">¥2.0</output></div>
+              <input class="range range--coral" id="budgetRange" type="range" min="0" max="100" value="18" aria-label="单任务预算">
+              <div class="calc__scale"><span>¥1</span><span>¥2</span><span>¥5</span><span>¥10</span><span>¥30</span><span>¥100</span></div>
+            </div>
+            <div class="best-card" id="bestCard">
+              <span>这个预算内，最高分是</span>
+              <b id="bestScoreV">77.0<span>%</span></b>
+              <em id="bestNameV">DeepSeek 1017 · max</em>
+              <i id="bestCostV">约 ¥1.6 / 任务</i>
+            </div>
+            <div class="kill-note">
+              <span class="kill-note__tag">斩杀线？</span>
+              <p>当预算卡在 <b>¥2</b>：1017 可以拿走 77.0%；旧旗舰要么超预算，要么拿更低的分。</p>
+            </div>
+            <p class="fineprint">对数横轴；坐标为据官方图与公开报道的近似换算，用于表达相对关系，不作精确财务测算。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 MECHANISM -->
+    <section class="slide slide--path" data-theme="cream" data-chapter="06 / 机制" data-title="少绕路" data-kicker="为什么更便宜">
+      <div class="slide__inner">
+        <div class="slide-head">
+          <p class="kicker" data-reveal style="--i:0"><span>06</span> MECHANISM / 机制</p>
+          <h2 class="slide-title" data-reveal style="--i:1">降价不是打折，<br><em>是把路走短。</em></h2>
+          <p class="lede" data-reveal style="--i:2">官方解释有两层：自反馈强化学习让模型自己检查、自己返工；任务运行时间和输出长度一起缩短。翻译成人话：少绕路、少说废话、早点交付。</p>
+        </div>
+        <div class="path-layout">
+          <div class="path-story" data-reveal style="--i:2">
+            <div class="loop-graphic">
+              <svg viewBox="0 0 420 260" aria-hidden="true">
+                <path class="loop-graphic__old" d="M48 70 C150 18 300 32 352 68 C400 100 360 142 300 128 C244 116 236 74 288 66 C354 56 388 112 346 166 C300 226 190 236 112 206"/>
+                <path class="loop-graphic__new" d="M48 178 C120 208 268 208 370 168"/>
+                <circle class="loop-dot loop-dot--old" r="6"><animateMotion dur="5s" repeatCount="indefinite" path="M48 70 C150 18 300 32 352 68 C400 100 360 142 300 128 C244 116 236 74 288 66 C354 56 388 112 346 166 C300 226 190 236 112 206"/></circle>
+                <circle class="loop-dot loop-dot--new" r="7"><animateMotion dur="3s" repeatCount="indefinite" path="M48 178 C120 208 268 208 370 168"/></circle>
+                <text x="48" y="52" class="loop-graphic__label">旧路径：想 → 写 → 跑 → 错 → 再想</text>
+                <text x="48" y="206" class="loop-graphic__label loop-graphic__label--new">1017：做完 → 自检 → 修 → 交付</text>
+                <circle cx="48" cy="178" r="8" class="loop-graphic__start"/><circle cx="370" cy="168" r="8" class="loop-graphic__end"/>
+              </svg>
+              <span class="loop-graphic__stamp">SELF<br>FEEDBACK<br>RL</span>
+            </div>
+            <blockquote class="big-quote">按 token 计价时，<br>长思考是收入；<br><em>按任务计价时，长思考是成本。</em></blockquote>
+          </div>
+          <div class="mini-term" data-reveal style="--i:3" id="raceTerminal">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <span>agent.run / 同一任务的两种走法</span>
+              <span class="window-live">DEMO</span>
+            </div>
+            <div class="mini-term__body">
+              <div class="run-controls">
+                <button class="run-btn" type="button" id="runRace"><svg><use href="#i-play"/></svg><span>跑一单，看看</span></button>
+                <span class="run-note">示意动画，非实测数据</span>
+              </div>
+              <div class="race" id="race">
+                <div class="race__lane" data-lane="old">
+                  <div class="race__head"><span>旧版 Agent</span><b id="oldScore">—</b></div>
+                  <ol class="race__steps">
+                    <li>规划</li><li>写码</li><li>运行</li><li>报错</li><li>再规划</li><li>再写</li><li>再运行</li><li>交付</li>
+                  </ol>
+                  <div class="race__meter"><i id="oldMeter"></i></div>
+                  <span class="race__caption" id="oldCaption">绕路中…</span>
+                </div>
+                <div class="race__lane race__lane--new" data-lane="new">
+                  <div class="race__head"><span>1017</span><b id="newScore">—</b></div>
+                  <ol class="race__steps">
+                    <li>规划</li><li>写码</li><li>运行</li><li>自检</li><li>交付</li>
+                  </ol>
+                  <div class="race__meter"><i id="newMeter"></i></div>
+                  <span class="race__caption" id="newCaption">准备中…</span>
+                </div>
+              </div>
+              <div class="race__result" id="raceResult"><span>点击「跑一单」</span><small>路径越短，交付越快，账单越轻。</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="foot-chip">自反馈强化学习</span>
+          <span class="foot-chip">输出更短</span>
+          <span class="foot-chip">运行时间更短</span>
+          <span class="foot-note">官方表述为「性能—费用帕累托改进」；路径与步骤为示意。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 WISH -->
+    <section class="slide slide--wish" data-theme="pink" data-chapter="07 / 许愿" data-title="许愿池" data-kicker="许愿式编程">
+      <div class="slide__inner">
+        <div class="wish-layout">
+          <div class="wish-copy">
+            <p class="kicker" data-reveal style="--i:0"><span>07</span> WISH-DRIVEN CODING / 许愿</p>
+            <h2 class="slide-title" data-reveal style="--i:1">一句人话，<br><em>丢进许愿池。</em></h2>
+            <p class="lede" data-reveal style="--i:2">官方的四个 demo，不是「生成一段代码」，而是「从零交付一个能跑的项目」：故宫 3D、网页赛车、Godot《传送门 2》复刻、横跨史前到现代的 Valley of Ages。</p>
+            <blockquote class="wish-quote" data-reveal style="--i:3">“别人还在 Vibe Coding 做 Todo List，<br>D 老师已经开始 Vibe 修故宫。”</blockquote>
+            <div class="wish-cases" data-reveal style="--i:4" id="wishCases">
+              <button class="case-chip is-active" type="button" data-wish="palace"><span>01</span>故宫 3D</button>
+              <button class="case-chip" type="button" data-wish="racer"><span>02</span>网页赛车</button>
+              <button class="case-chip" type="button" data-wish="portal"><span>03</span>传送门 2</button>
+              <button class="case-chip" type="button" data-wish="valley"><span>04</span>Valley of Ages</button>
+            </div>
+            <form class="wish-custom" id="wishCustom" data-reveal style="--i:5">
+              <input id="wishInput" type="text" maxlength="46" placeholder="或者，写下你自己的愿望…" aria-label="自定义许愿">
+              <button type="submit">丢进去 <svg><use href="#i-arrow"/></svg></button>
+            </form>
+            <div class="wish-contrast" data-reveal style="--i:6">
+              <span>OLD / 需求拆解 → 技术选型 → 写码 → 调试</span>
+              <b>NEW / 一句人话 → 自规划 → 自检 → 可运行</b>
+            </div>
+            <p class="fineprint" data-reveal style="--i:7">官方演示为模型在 DeepSeek Harness 中的实际生成案例；本页小窗是前端重绘，不调用真实模型。</p>
+          </div>
+          <div class="harness-window" data-reveal style="--i:3" id="harnessWindow">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <span>HARNESS MINI / 许愿窗口</span>
+              <span class="window-live">SANDBOX</span>
+            </div>
+            <div class="hw-prompt"><span>&gt;</span><span id="wishPrompt">做一个可以自由看故宫的 3D 场景</span><i class="caret"></i></div>
+            <div class="hw-log" id="wishLog" aria-live="polite"><span class="log-line">ready. 等待愿望。</span></div>
+            <div class="hw-preview" id="wishPreview">
+              <div class="scene scene--palace is-on" data-scene="palace">
+                <span class="scene__sky"></span><span class="scene__sun"></span>
+                <div class="palace__ground"></div>
+                <div class="palace__building"><span class="palace__roof"></span><span class="palace__roof palace__roof--2"></span><span class="palace__wall"></span><span class="palace__gate"></span></div>
+                <div class="palace__building palace__building--side"><span class="palace__roof"></span><span class="palace__wall"></span></div>
+                <span class="scene__label">FORBIDDEN CITY / 3D</span>
+              </div>
+              <div class="scene scene--racer" data-scene="racer">
+                <span class="racer__sky"></span><span class="racer__sun"></span>
+                <span class="racer__road"></span><span class="racer__lane"></span>
+                <span class="racer__car"><i></i><i></i></span>
+                <span class="racer__speed">188<small>KM/H</small></span>
+                <span class="scene__label">NEON RACER / WEB</span>
+              </div>
+              <div class="scene scene--portal" data-scene="portal">
+                <span class="portal__ring portal__ring--blue"></span><span class="portal__ring portal__ring--orange"></span>
+                <span class="portal__core"></span><span class="portal__cube"></span>
+                <span class="scene__label">PORTAL 2 / GODOT</span>
+              </div>
+              <div class="scene scene--valley" data-scene="valley">
+                <span class="valley__sky"></span><span class="valley__sun"></span>
+                <span class="valley__layer valley__layer--1"></span><span class="valley__layer valley__layer--2"></span><span class="valley__layer valley__layer--3"></span><span class="valley__layer valley__layer--4"></span>
+                <span class="valley__era">史前</span><span class="valley__era valley__era--2">青铜</span><span class="valley__era valley__era--3">中世纪</span><span class="valley__era valley__era--4">现代</span>
+                <span class="scene__label">VALLEY OF AGES / 3D</span>
+              </div>
+              <div class="scene scene--spark" data-scene="spark">
+                <span class="spark__orb"></span><span class="spark__ring"></span>
+                <span class="scene__label">YOUR WISH / PROCESSING</span>
+              </div>
+              <span class="hw-preview__badge">FRONTEND RECREATION</span>
+            </div>
+            <div class="hw-foot">
+              <span class="hw-status" id="wishStatus">IDLE / 等待许愿</span>
+              <button class="run-btn" type="button" id="wishRun"><svg><use href="#i-play"/></svg><span>许愿</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 SEARCH -->
+    <section class="slide slide--search" data-theme="mint" data-chapter="08 / 感官" data-title="搜索 API" data-kicker="给 Agent 一双眼睛">
+      <div class="slide__inner">
+        <div class="search-layout">
+          <div class="search-copy">
+            <p class="kicker" data-reveal style="--i:0"><span>08</span> TOOLCHAIN / 感官</p>
+            <h2 class="slide-title" data-reveal style="--i:1">Agent 终于<br><em>有了自己的眼睛。</em></h2>
+            <p class="lede" data-reveal style="--i:2">DeepSeek 把网页端背后的自研搜索，开放成 Search &amp; Fetch API：千亿级网页索引、每天数亿次请求、多语言，并且专门过滤 SEO 垃圾、GEO 操纵和低质 AIGC。</p>
+            <div class="search-facts" data-reveal style="--i:3">
+              <div><b>千亿级</b><span>网页索引</span></div>
+              <div><b>数亿 / 天</b><span>搜索请求</span></div>
+              <div><b>5 元</b><span>/ 千次成功调用</span></div>
+            </div>
+            <blockquote class="search-quote" data-reveal style="--i:4">搜索不是外挂，<br><em>是 Agent 的感官。</em></blockquote>
+            <div class="api-flow" data-reveal style="--i:5">
+              <span>Agent</span><i>→</i><span>Search</span><i>→</i><span>Fetch</span><i>→</i><span>Markdown</span>
+              <em>research loop, closed.</em>
+            </div>
+          </div>
+          <div class="search-side">
+            <div class="globe-wrap" data-reveal style="--i:2" aria-hidden="true">
+              <div class="globe">
+                <span class="globe__grid"></span>
+                <span class="globe__orbit"></span>
+                <span class="globe__pulse p1"></span><span class="globe__pulse p2"></span><span class="globe__pulse p3"></span>
+                <span class="globe__tag t1">INDEX / 100B+</span><span class="globe__tag t2">MULTILINGUAL</span><span class="globe__tag t3">AI-NATIVE</span>
+              </div>
+              <span class="globe-wrap__caption">SEARCH ENGINE / IN-HOUSE</span>
+            </div>
+            <div class="search-calc" data-reveal style="--i:3">
+              <div class="window-bar">
+                <div class="window-dots"><i></i><i></i><i></i></div>
+                <span>SEARCH BILL / 搜索账单</span>
+                <span class="window-live">SUCCESS ONLY</span>
+              </div>
+              <div class="search-calc__body">
+                <div class="calc__headline"><label for="searchRange">每月成功搜索次数</label><output id="searchOut">100,000</output></div>
+                <input class="range range--ink" id="searchRange" type="range" min="0" max="100" value="50" aria-label="每月成功搜索次数">
+                <div class="search-total"><span>预估账单</span><b id="searchCost">¥500</b><small>/ 月</small></div>
+                <div class="calc__headline calc__headline--small"><label for="failRange">失败 / 空结果占比</label><output id="failOut">12%</output></div>
+                <input class="range range--ink" id="failRange" type="range" min="0" max="50" value="12" aria-label="失败比例">
+                <div class="search-compare"><span>如果失败也计费</span><s id="naiveCost">¥568</s><b id="savedCost">省 ¥68</b></div>
+                <p class="fineprint">失败、超时、空结果不收费。5 元 / 千次 = 0.005 元 / 次，约半分钱一次。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="foot-chip">Search + Fetch</span>
+          <span class="foot-chip">11.1 前 server-side 工具调用免计费</span>
+          <span class="foot-note">价格与服务描述据 DeepSeek 官方发布；账单为示意计算。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 FOUR CARDS -->
+    <section class="slide slide--cards" data-theme="ink" data-chapter="09 / 底牌" data-title="四张牌" data-kicker="组合拳">
+      <div class="slide__inner">
+        <div class="slide-head slide-head--row slide-head--tight">
+          <div>
+            <p class="kicker" data-reveal style="--i:0"><span>09</span> THE HAND / 手牌</p>
+            <h2 class="slide-title" data-reveal style="--i:1">四张牌，<br><em>张张打在旧规则上。</em></h2>
+          </div>
+          <div class="cards-intro" data-reveal style="--i:2">
+            <p>1017 不是单点爆发，而是「模型 + 成本 + 开源 + 工具链」的组合拳。</p>
+            <button class="btn btn--lime" type="button" id="flipAll">一键全翻 <svg><use href="#i-play"/></svg></button>
+          </div>
+        </div>
+        <div class="cards-stage" data-reveal style="--i:2">
+          <button class="playcard playcard--perf" type="button" data-card="perf" aria-pressed="false">
+            <span class="playcard__inner">
+              <span class="playcard__face playcard__front">
+                <span class="playcard__corner">A<br><i>♠</i></span>
+                <span class="playcard__eyebrow">PERFORMANCE</span>
+                <b>性能牌</b>
+                <span class="playcard__art">77<span>↑</span></span>
+                <span class="playcard__bottom">Flash 不再等于阉割版</span>
+                <span class="playcard__flip">翻牌</span>
+              </span>
+              <span class="playcard__face playcard__back">
+                <span class="playcard__backtag">为什么疼</span>
+                <b>「够用 + 更快」<br>开始比「最大」更值钱。</b>
+                <span class="playcard__desc">官方表里，DeepSWE 77.0、Automation 60.5、ALE 35.4、Apex 72.1，四项高于表内所有对手。</span>
+                <span class="playcard__stat">4 项第一</span>
+              </span>
+            </span>
+          </button>
+          <button class="playcard playcard--cost" type="button" data-card="cost" aria-pressed="false">
+            <span class="playcard__inner">
+              <span class="playcard__face playcard__front">
+                <span class="playcard__corner">K<br><i>♦</i></span>
+                <span class="playcard__eyebrow">COST</span>
+                <b>成本牌</b>
+                <span class="playcard__art"><i>¥</i>1.6</span>
+                <span class="playcard__bottom">每任务，进入「元」时代</span>
+                <span class="playcard__flip">翻牌</span>
+              </span>
+              <span class="playcard__face playcard__back">
+                <span class="playcard__backtag">为什么疼</span>
+                <b>采购 KPI 从<br>「token 单价」变成「任务成本」。</b>
+                <span class="playcard__desc">旧版 max 档约 3–4 元一单；1017 通过率更高、单任务成本约 1–2 元。价格锚点被重写。</span>
+                <span class="playcard__stat">≈ 1–2 元 / 任务</span>
+              </span>
+            </span>
+          </button>
+          <button class="playcard playcard--open" type="button" data-card="open" aria-pressed="false">
+            <span class="playcard__inner">
+              <span class="playcard__face playcard__front">
+                <span class="playcard__corner">Q<br><i>♣</i></span>
+                <span class="playcard__eyebrow">OPEN WEIGHTS</span>
+                <b>开源牌</b>
+                <span class="playcard__art">MIT</span>
+                <span class="playcard__bottom">权重同日上桌，不锁在 API 里</span>
+                <span class="playcard__flip">翻牌</span>
+              </span>
+              <span class="playcard__face playcard__back">
+                <span class="playcard__backtag">为什么疼</span>
+                <b>闭源 API 的溢价，<br>被一个可以下载的权重锚住。</b>
+                <span class="playcard__desc">Hugging Face 与 ModelScope 同日开放；官方仓库标注 MIT 许可。私有化、微调、审计都多了一个选项。</span>
+                <span class="playcard__stat">MIT / 可下载</span>
+              </span>
+            </span>
+          </button>
+          <button class="playcard playcard--tool" type="button" data-card="tool" aria-pressed="false">
+            <span class="playcard__inner">
+              <span class="playcard__face playcard__front">
+                <span class="playcard__corner">J<br><i>♥</i></span>
+                <span class="playcard__eyebrow">TOOLCHAIN</span>
+                <b>工具链牌</b>
+                <span class="playcard__art">API</span>
+                <span class="playcard__bottom">搜索、抓取、Harness 一起给</span>
+                <span class="playcard__flip">翻牌</span>
+              </span>
+              <span class="playcard__face playcard__back">
+                <span class="playcard__backtag">为什么疼</span>
+                <b>你买的不是模型，<br>是一套能把活干完的系统。</b>
+                <span class="playcard__desc">Search / Fetch 让 Agent 能查、能读；Harness、CodeBuddy、WorkBuddy 专项适配。生态开始变成交付能力。</span>
+                <span class="playcard__stat">模型 → 系统</span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div class="slide-foot slide-foot--dark">
+          <span class="foot-chip foot-chip--dark">单看一张是亮点</span>
+          <span class="foot-chip foot-chip--dark">四张一起是采购理由</span>
+          <span class="foot-note">「牌」为叙事隐喻；数据来自官方发布与公开报道。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 DOMESTIC TABLE -->
+    <section class="slide slide--domestic" data-theme="cream" data-chapter="10 / 牌桌" data-title="国内牌桌" data-kicker="竞争规则重排">
+      <div class="slide__inner">
+        <div class="slide-head slide-head--row slide-head--tight">
+          <div>
+            <p class="kicker" data-reveal style="--i:0"><span>10</span> DOMESTIC TABLE / 牌桌</p>
+            <h2 class="slide-title" data-reveal style="--i:1">被掀翻的，<br><em>是「比大」这张桌子。</em></h2>
+            <p class="lede" data-reveal style="--i:2">官方对比表里，国产同行只放了两位：Kimi K3 和 GLM-5.3。这个选择本身就在说：新的参照系是 Agent 完成率，不是参数规模。</p>
+          </div>
+          <div class="rules-toggle" data-reveal style="--i:2">
+            <button class="chip is-on" type="button" data-rule="new">新尺子</button>
+            <button class="chip" type="button" data-rule="old">旧尺子</button>
+          </div>
+        </div>
+        <div class="domestic-layout">
+          <div class="domestic-matrix" data-reveal style="--i:2">
+            <div class="matrix-head">
+              <span class="matrix-title">官方对比表 · 国产三家</span>
+              <button class="text-btn text-btn--ink" type="button" id="flipTable"><svg><use href="#i-refresh"/></svg> 掀一下</button>
+            </div>
+            <div class="matrix" id="domesticMatrix" role="table" aria-label="DeepSeek 与国产模型对比">
+              <div class="matrix__row matrix__row--head" role="row">
+                <span role="columnheader">Benchmark</span>
+                <span role="columnheader" class="matrix__hero">DeepSeek 1017</span>
+                <span role="columnheader">Kimi K3</span>
+                <span role="columnheader">GLM-5.3</span>
+              </div>
+              <div class="matrix__row" role="row"><span>DeepSWE v1.1</span><b class="matrix__hero">77.0</b><span>67.5</span><span>66.9</span></div>
+              <div class="matrix__row" role="row"><span>Terminal-Bench 4.0</span><b class="matrix__hero">42.3</b><span>12.6</span><span>37.9</span></div>
+              <div class="matrix__row" role="row"><span>Automation-Bench</span><b class="matrix__hero">60.5</b><span>46.7</span><span>48.8</span></div>
+              <div class="matrix__row" role="row"><span>Apex Bench v1.1</span><b class="matrix__hero">72.1</b><span>47.8</span><span>56.6</span></div>
+              <div class="matrix__row" role="row"><span>HLE (w/o tools)</span><b class="matrix__hero matrix__loss">42.6</b><span>43.5</span><span>42.0</span></div>
+            </div>
+            <p class="fineprint">仅列官方对比表中的国产模型；官方自测数据，不构成独立排名。1017 并非全项第一。</p>
+            <div class="table-note" id="ruleNote">
+              <span class="table-note__tag">新尺子</span>
+              <p><b>任务交付</b>：每任务成本 × Agent 完成率 × 开源可得性 × 工具链。分数是入场券，交付才是商品。</p>
+            </div>
+          </div>
+          <aside class="domestic-side" data-reveal style="--i:3">
+            <div class="three-questions">
+              <span>所有国产模型的新三问</span>
+              <ol>
+                <li><b>01</b>跑完一个任务，要多少钱？</li>
+                <li><b>02</b>在你的 harness 里，完成率多少？</li>
+                <li><b>03</b>开发者能不能把权重带走？</li>
+              </ol>
+            </div>
+            <div class="domestic-implication">
+              <p><span>大厂</span>流量和云仍是护城河，但 API 定价被重新锚定。</p>
+              <p><span>创业公司</span>只卖通用 Chat 会越来越难，必须咬住垂直工作流。</p>
+              <p><span>开源社区</span>权重与工具链，正在变成新的分发渠道。</p>
+            </div>
+            <blockquote class="domestic-quote">不是 DeepSeek 把别人掀翻，<br><em>是「任务交付」把「参数叙事」掀翻。</em></blockquote>
+          </aside>
+        </div>
+        <div class="domestic-strip" data-reveal style="--i:4">
+          <span>过去的底牌</span>
+          <b>参数规模 / 榜单总分</b>
+          <i>→</i>
+          <span>现在的底牌</span>
+          <b class="is-hot">每任务成本 × 完成率</b>
+          <em>THE SCOREBOARD MOVED</em>
+        </div>
+        <div class="slide-foot">
+          <span class="foot-chip">Kimi K3</span>
+          <span class="foot-chip">GLM-5.3</span>
+          <span class="foot-chip">表内仅有的两个国产参照</span>
+          <span class="foot-note">HLE 一项 1017 落后 Kimi K3 0.9 分；真实牌桌比三项分数复杂得多。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 REALITY CHECK -->
+    <section class="slide slide--check" data-theme="mint" data-chapter="11 / 冷水" data-title="泼冷水" data-kicker="冷却时间">
+      <div class="slide__inner">
+        <div class="slide-head slide-head--row slide-head--tight">
+          <div>
+            <p class="kicker" data-reveal style="--i:0"><span>11</span> REALITY CHECK / 冷水</p>
+            <h2 class="slide-title" data-reveal style="--i:1">先别封神。<br><em>官方榜单不是宇宙真理。</em></h2>
+          </div>
+          <div class="water-switch" data-reveal style="--i:2">
+            <span>上头指数</span>
+            <input id="hypeRange" type="range" min="0" max="100" value="22" aria-label="上头指数">
+            <b id="hypeLabel">微醺</b>
+          </div>
+        </div>
+        <div class="check-layout">
+          <div class="check-col check-col--yes" data-reveal style="--i:2">
+            <div class="check-col__head"><span>✓</span><h3>它证明了</h3></div>
+            <ul>
+              <li><b>任务级性价比</b><p>在官方指定 harness 与任务集里，完成率与每任务成本可以同时改善。</p></li>
+              <li><b>Flash 也能打硬仗</b><p>Coding 与 Agent 的多项指标进入表内第一梯队，不再只是「便宜小模型」。</p></li>
+              <li><b>组合拳成立</b><p>开源权重 + 搜索 API + Harness 适配，让「模型」更像一套交付系统。</p></li>
+              <li><b>速度也是体验</b><p>官方称任务运行时间与输出长度同时缩短；更快反馈、更低账单，本身就是产品力。</p></li>
+            </ul>
+            <span class="check-stamp">EVIDENCE</span>
+          </div>
+          <div class="check-col check-col--no" data-reveal style="--i:3">
+            <div class="check-col__head"><span>!</span><h3>它没证明</h3></div>
+            <ul>
+              <li><b>全项碾压旗舰</b><p>HLE 42.6 vs Claude 56.3；Terminal-Bench 42.3 vs Claude 51.8。有输有赢，才是真实。</p></li>
+              <li><b>所有场景都便宜</b><p>任务成本随 harness、重试、输出长度剧烈变化；开源 ≠ 免费推理。</p></li>
+              <li><b>独立复现的结论</b><p>当前主要是官方自测。长周期、真实项目、不同工具链，需要第三方和你的数据。</p></li>
+              <li><b>搜索质量超过同行</b><p>官方称千亿索引、数亿次/天与垃圾过滤；独立质量对比尚未看到，别把宣传当结论。</p></li>
+            </ul>
+            <span class="check-stamp">CAVEAT</span>
+          </div>
+          <aside class="check-aside" data-reveal style="--i:4">
+            <div class="cold-water"><i></i><span>COLD<br>WATER</span></div>
+            <p class="check-quote">把 77 分当结论的人，<br>会错过真正的信号：<br><em>成本曲线变了。</em></p>
+            <div class="check-mini">
+              <span>HLE</span><div class="mini-gauge"><i style="width:75%"></i><b style="left:56%">1017 42.6</b><em style="left:96%">56.3</em></div>
+              <span>Terminal</span><div class="mini-gauge"><i style="width:82%"></i><b style="left:42%">1017 42.3</b><em style="left:96%">51.8</em></div>
+              <span>ZeroBench</span><div class="mini-gauge"><i style="width:96%"></i><b style="left:51%">1017 51.0</b><em style="left:99%">53.0</em></div>
+            </div>
+            <p class="fineprint">迷你条形图仅表示相对差距，非同一坐标轴。</p>
+          </aside>
+        </div>
+        <div class="check-bottom" data-reveal style="--i:5">
+          <span>你的验证任务</span>
+          <b>选 3 个真实任务 · 记录完成率 × 实际成本 × 时间</b>
+          <em>别用官方图替自己做决定</em>
+        </div>
+        <div class="slide-foot">
+          <span class="foot-chip">官方自测</span>
+          <span class="foot-chip">特定 harness</span>
+          <span class="foot-chip">Pass@1 / Pass@5 混用需注意</span>
+          <span class="foot-note">真正该做的，是拿你自己的任务跑一遍。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 PLAYBOOK -->
+    <section class="slide slide--playbook" data-theme="cream" data-chapter="12 / 行动" data-title="行动清单" data-kicker="别围观">
+      <div class="slide__inner">
+        <div class="playbook-layout">
+          <div class="playbook-copy">
+            <p class="kicker" data-reveal style="--i:0"><span>12</span> PLAYBOOK / 行动</p>
+            <h2 class="slide-title" data-reveal style="--i:1">别围观了，<br><em>拿它干一单。</em></h2>
+            <p class="lede" data-reveal style="--i:2">不同角色，不同的打开方式。选一个身份，把清单带走。</p>
+            <div class="persona-tabs" id="personaTabs" data-reveal style="--i:3">
+              <button class="persona-tab is-active" type="button" data-persona="dev">独立开发者</button>
+              <button class="persona-tab" type="button" data-persona="team">团队 / 创业</button>
+              <button class="persona-tab" type="button" data-persona="user">普通用户</button>
+              <button class="persona-tab" type="button" data-persona="maker">模型厂</button>
+            </div>
+            <div class="playbook-stamp" data-reveal style="--i:4">DO<br>IT<br>NOW</div>
+          </div>
+          <div class="playbook-panel" data-reveal style="--i:3">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <span>ACTION LIST / 行动清单</span>
+              <button class="copy-btn" type="button" id="copyPlan"><svg><use href="#i-copy"/></svg> 复制</button>
+            </div>
+            <div class="persona-panels" id="personaPanels">
+              <div class="persona-panel is-on" data-panel="dev">
+                <div class="persona-panel__head"><span>DEV / 01</span><b>先跑一单，再谈信仰</b></div>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>升级到 Harness 0.2.1-rc.1+</b><small>或直接调用 deepseek-flash；先领首次登录的 6 元赠金。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>挑一个长链任务</b><small>修一个真实 bug / 做一个小 demo / 一份资料研究，记录完成率 × 实际成本 × 时间。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>在 11.1 前搭一个 research agent</b><small>Search &amp; Fetch 的 server-side 工具调用目前免计费，把搜索链路先跑通。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>记一张自己的账</b><small>同一组任务，记录 1017 与旧版的完成率、实际成本、耗时，别只记 token 单价。</small></div></label>
+                <div class="persona-tip">别只看跑分。用你自己的任务，重新画一条成本—完成率曲线。</div>
+              </div>
+              <div class="persona-panel" data-panel="team">
+                <div class="persona-panel__head"><span>TEAM / 02</span><b>把采购单位改掉</b></div>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>KPI 从「token 单价」换成「每任务成本」</b><small>把重试、工具调用、人工返工一起算进交付成本。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>把开源权重当作谈判筹码</b><small>敏感流程做私有化评估；用可下载的权重压低 API 依赖。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>盘点 11.1 后的搜索账单</b><small>统计 Search / Fetch 调用量与成功率，提前做预算和降级方案。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>做一个 A/B 小流量</b><small>同一工作流，比较 1017 与现有模型的任务通过率、人工返工率和单位成本。</small></div></label>
+                <div class="persona-tip">这轮竞争不是「哪个模型最强」，是「哪套系统最会交付」。</div>
+              </div>
+              <div class="persona-panel" data-panel="user">
+                <div class="persona-panel__head"><span>USER / 03</span><b>去许一个愿</b></div>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>网页 / App 已经切到 1017</b><small>直接试「一句话生成一个完整小项目」的体验，而不是只看跑分。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>感受输出变短</b><small>官方强调输出长度与运行时间缩短；看看这是不是你想要的「更利落」。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>关注 11.1 后的搜索计费</b><small>产品里的联网搜索可能因此改变定价或策略，留意使用限制。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>试一个「完整项目」</b><small>不要只问知识题。让它做一个小游戏、小工具或 3D 场景，看能不能交付。</small></div></label>
+                <div class="persona-tip">「更强」和「更好用」是两件事。你的体感，比榜单重要。</div>
+              </div>
+              <div class="persona-panel" data-panel="maker">
+                <div class="persona-panel__head"><span>MAKER / 04</span><b>重画自己的底牌</b></div>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>价格战不是护城河</b><small>真正难被复制的是垂直数据、工作流和可靠性。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>把 harness 当产品做</b><small>Agent 完成率取决于框架、工具、反馈循环，不只是模型参数。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>让开源成为分发</b><small>权重、工具链、开发者社区——生态是下一轮交付竞争的入口。</small></div></label>
+                <label class="task-check"><input type="checkbox"><span></span><div><b>盯住 harness 生态</b><small>CodeBuddy、WorkBuddy、Harness 的适配速度，可能比多 1 分更早决定订单。</small></div></label>
+                <div class="persona-tip">当对手开始按「任务」卖，就别再按「参数」买。</div>
+              </div>
+            </div>
+            <div class="quickstart">
+              <span>QUICK START</span>
+              <code>model: deepseek-flash</code>
+              <code>Harness ≥ 0.2.1-rc.1</code>
+              <code>Search / Fetch 免费至 11.1</code>
+            </div>
+            <div class="playbook-foot"><span>勾选你的下一步</span><span class="playbook-progress" id="planProgress">0 / 4</span></div>
+          </div>
+        </div>
+        <div class="playbook-banner" data-reveal style="--i:5">
+          <span>YOUR FIRST MOVE</span>
+          <b>打开 Harness → 领 6 元赠金 → 跑一个真实任务</b>
+          <em>今天就能做，不用等下一张榜单。</em>
+        </div>
+        <div class="slide-foot">
+          <span class="foot-chip">非官方建议</span>
+          <span class="foot-note">数据与时间点以官方公告为准；请按自己的合规与成本要求做选择。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 FINALE -->
+    <section class="slide slide--finale" data-theme="cobalt" data-chapter="13 / 底牌" data-title="下一张底牌" data-kicker="收尾">
+      <div class="finale-bg" aria-hidden="true">
+        <div class="finale-bg__disc"></div><div class="finale-bg__1017">1017</div>
+        <svg class="finale-bg__whale"><use href="#whale-mark"/></svg>
+      </div>
+      <div class="slide__inner finale">
+        <div class="finale__top">
+          <p class="kicker kicker--light" data-reveal style="--i:0"><span>13</span> LAST CARD / 最后一张</p>
+          <p class="finale__mini" data-reveal style="--i:1">一份非官方、带主观滤镜的观察，到此收牌。</p>
+        </div>
+        <div class="finale__main">
+          <div class="finale__copy">
+            <h2 class="finale__title" data-reveal style="--i:1">底牌不是 <span class="outline-light">77 分</span>。<br>是 <em>1.6 元</em>。</h2>
+            <p class="finale__sub" data-reveal style="--i:2">当智能开始按「完成的任务」计价，参数叙事就结束了，交付竞争才刚开始。</p>
+            <div class="finale__chips" data-reveal style="--i:3"><span>更强</span><span>更便宜</span><span>更开放</span><span>更能干活</span></div>
+            <form class="finale__wish" id="finalWishForm" data-reveal style="--i:4">
+              <label for="finalWish">留下你的 1017 愿望</label>
+              <div><input id="finalWish" type="text" maxlength="42" placeholder="比如：让 Agent 替我把周报写完"><button type="submit">写进牌堆 <svg><use href="#i-arrow"/></svg></button></div>
+            </form>
+            <div class="finale__actions" data-reveal style="--i:5">
+              <button class="btn btn--cream" type="button" id="btnReplay"><svg><use href="#i-refresh"/></svg> 再翻一次</button>
+              <button class="btn btn--line" type="button" id="btnSources">数据来源</button>
+            </div>
+          </div>
+          <div class="wish-wall-wrap" data-reveal style="--i:3">
+            <div class="wish-wall" id="wishWall">
+              <div class="wish-card wish-card--a"><span>WISH #001</span><p>把活儿干完，<br>比把话说满更酷。</p><small>SYSTEM</small></div>
+              <div class="wish-card wish-card--b"><span>WISH #002</span><p>希望下次宕机，<br>先发模型再补偿。</p><small>USER</small></div>
+              <div class="wish-card wish-card--c"><span>WISH #003</span><p>让「许愿」<br>真的成为工作流。</p><small>DEV</small></div>
+              <div class="wish-card wish-card--d"><span>WISH #004</span><p>价格战之后，<br>别忘了可靠性。</p><small>REALIST</small></div>
+            </div>
+            <p class="wish-wall__hint">↑ 你的愿望会落在这里（只存在本地浏览器）</p>
+          </div>
+        </div>
+        <div class="finale__bottom">
+          <p class="finale__line" data-reveal style="--i:6">下一张底牌，<span>不在榜上。</span></p>
+          <div class="finale__meta">
+            <span>DESIGNED WITH FRONT-END ONLY</span>
+            <span>DATA: DEEPSEEK / PUBLIC REPORTS</span>
+            <span>2026.10 · 非官方作品</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="playbar">
+    <div class="playbar__meta"><span id="slideNo">01</span><span class="playbar__total">/ 14</span><span id="slideTitle">封面</span></div>
+    <div class="playbar__progress" id="progress" aria-label="幻灯片进度"></div>
+    <div class="playbar__nav">
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="上一页"><svg><use href="#i-arrow-l"/></svg></button>
+      <button class="nav-btn nav-btn--next" id="nextBtn" type="button" aria-label="下一页"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </footer>
+
+<!-- MASCOT -->
+<button class="mascot" id="mascot" type="button" aria-label="和鲸鱼娘互动；点击打开小鲸窗">
+  <span class="mascot__bubble" id="mascotBubble">点我，打开小鲸窗。</span>
+  <span class="mascot__halo"></span>
+  <span class="mascot__svg-wrap">
+    <svg class="mascot__svg" viewBox="0 0 340 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="mHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4FE0"/><stop offset=".58" stop-color="#1769F2"/><stop offset="1" stop-color="#79E6FF"/></linearGradient>
+        <linearGradient id="mIris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1C46"/><stop offset=".55" stop-color="#1274FF"/><stop offset="1" stop-color="#6FE7FF"/></linearGradient>
+        <linearGradient id="mTail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4FE0"/><stop offset="1" stop-color="#65DDFF"/></linearGradient>
+      </defs>
+      <g class="m-tail">
+        <path d="M112 306 C82 318 48 310 27 289 C15 277 0 282 2 297 C5 315 27 325 52 325 C35 337 38 354 54 358 C72 362 91 344 104 330 Z" fill="url(#mTail)" stroke="#101A36" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M24 297 C40 301 54 309 66 319 M37 344 C51 336 62 328 71 320" fill="none" stroke="#C7FAFF" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="m-hairback">
+        <path d="M72 168 C62 228 66 284 80 328 C94 340 114 332 108 316 C116 260 114 204 124 174 Z" fill="#123BBA" stroke="#101A36" stroke-width="7"/>
+        <path d="M268 168 C278 228 274 284 260 328 C246 340 226 332 232 316 C224 260 226 204 216 174 Z" fill="#123BBA" stroke="#101A36" stroke-width="7"/>
+        <ellipse cx="170" cy="158" rx="112" ry="105" fill="#1553E8" stroke="#101A36" stroke-width="7"/>
+      </g>
+      <g class="m-fins">
+        <path d="M79 164 C52 148 28 154 18 172 C36 192 59 203 85 199 Z" fill="#1B4FE0" stroke="#101A36" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M26 175 C40 178 55 184 69 192 M38 165 C47 169 54 175 61 182" fill="none" stroke="#D9FBFF" stroke-width="4" stroke-linecap="round"/>
+        <path d="M261 164 C288 148 312 154 322 172 C304 192 281 203 255 199 Z" fill="#1B4FE0" stroke="#101A36" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M314 175 C300 178 285 184 271 192 M302 165 C293 169 286 175 279 182" fill="none" stroke="#D9FBFF" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="m-body">
+        <path d="M64 380 C64 316 88 267 170 262 C252 267 276 316 276 380 Z" fill="#FF6B4A" stroke="#101A36" stroke-width="7"/>
+        <path d="M118 266 C126 288 146 300 170 300 C194 300 214 288 222 266 C212 258 198 252 170 252 C142 252 128 258 118 266 Z" fill="#F7F2E7" stroke="#101A36" stroke-width="6"/>
+        <path d="M142 292 v34 M198 292 v34" stroke="#F7F2E7" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <circle cx="170" cy="346" r="13" fill="#F7F2E7" stroke="#101A36" stroke-width="5"/><path d="M154 345 c8-12 24-12 32 0" fill="none" stroke="#101A36" stroke-width="4"/>
+      </g>
+      <ellipse cx="170" cy="166" rx="85" ry="79" fill="#FFDFC7" stroke="#101A36" stroke-width="7"/>
+      <ellipse cx="115" cy="196" rx="18" ry="10" fill="#FF9C9C" opacity=".65"/><ellipse cx="225" cy="196" rx="18" ry="10" fill="#FF9C9C" opacity=".65"/>
+      <path d="M84 158 C82 103 117 70 170 70 C223 70 258 103 256 158 C243 139 232 130 222 146 C214 118 197 110 182 132 C171 108 152 108 142 132 C126 112 108 124 106 148 C95 138 87 143 84 158 Z" fill="url(#mHair)" stroke="#101A36" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M112 133 C127 102 150 88 178 86 M198 91 C217 101 231 117 238 139" fill="none" stroke="#7DEBFF" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <g class="m-ahoge"><path d="M166 72 C158 48 175 31 187 41 C197 50 184 58 176 52" fill="none" stroke="#101A36" stroke-width="7" stroke-linecap="round"/></g>
+      <path d="M97 104 C128 82 212 82 243 104 L240 122 C208 103 132 103 100 122 Z" fill="#F7F2E7" stroke="#101A36" stroke-width="6" stroke-linejoin="round"/>
+      <g fill="#F7F2E7" stroke="#101A36" stroke-width="4"><circle cx="112" cy="115" r="8"/><circle cx="136" cy="108" r="8"/><circle cx="160" cy="104" r="8"/><circle cx="184" cy="104" r="8"/><circle cx="208" cy="108" r="8"/><circle cx="230" cy="115" r="8"/></g>
+      <path d="M91 123 l-16 -10 2 22 z M249 123 l16 -10 -2 22 z" fill="#FF6B4A" stroke="#101A36" stroke-width="4"/>
+      <path class="m-brow" d="M118 151 C129 143 143 143 152 149 M188 149 C199 143 213 144 222 152" fill="none" stroke="#101A36" stroke-width="6" stroke-linecap="round"/>
+      <g class="m-eyes">
+        <g class="m-eye-open">
+          <ellipse cx="136" cy="176" rx="21" ry="25" fill="#FFFDF4" stroke="#101A36" stroke-width="6"/><ellipse cx="204" cy="176" rx="21" ry="25" fill="#FFFDF4" stroke="#101A36" stroke-width="6"/>
+          <g class="m-pupils"><ellipse cx="136" cy="178" rx="12" ry="17" fill="url(#mIris)"/><ellipse cx="204" cy="178" rx="12" ry="17" fill="url(#mIris)"/><circle cx="141" cy="170" r="5" fill="#fff"/><circle cx="208" cy="170" r="5" fill="#fff"/><circle cx="131" cy="186" r="2.5" fill="#B9FBFF"/><circle cx="199" cy="186" r="2.5" fill="#B9FBFF"/></g>
+        </g>
+        <g class="m-eye-closed"><path d="M117 178 C126 187 145 187 154 178 M187 178 C196 187 214 187 223 178" fill="none" stroke="#101A36" stroke-width="6" stroke-linecap="round"/></g>
+      </g>
+      <ellipse cx="170" cy="202" rx="2.5" ry="2" fill="#C77B74"/>
+      <path class="m-mouth m-mouth--default" d="M158 214 C164 221 176 221 182 214" fill="none" stroke="#101A36" stroke-width="5" stroke-linecap="round"/>
+      <path class="m-mouth m-mouth--happy" d="M154 213 C163 228 177 228 186 213 Z" fill="#C24B57" stroke="#101A36" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse class="m-mouth m-mouth--wow" cx="170" cy="218" rx="9" ry="11" fill="#C24B57" stroke="#101A36" stroke-width="5"/>
+      <path class="m-mouth m-mouth--smirk" d="M156 216 C165 222 178 222 184 210" fill="none" stroke="#101A36" stroke-width="5" stroke-linecap="round"/>
+      <g class="m-card" transform="rotate(-6 170 332)">
+        <rect x="101" y="314" width="138" height="54" rx="9" fill="#F7F2E7" stroke="#101A36" stroke-width="6"/>
+        <rect x="111" y="324" width="42" height="7" rx="3.5" fill="#D8FF3D"/>
+        <text id="mascotCardText" x="170" y="356" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="26" fill="#101A36">77.0</text>
+      </g>
+      <g class="m-hands"><path d="M90 336 C74 334 63 347 70 361 C77 374 96 374 106 364 Z" fill="#FFDFC7" stroke="#101A36" stroke-width="6"/><path d="M250 336 C266 334 277 347 270 361 C263 374 244 374 234 364 Z" fill="#FFDFC7" stroke="#101A36" stroke-width="6"/></g>
+    </svg>
+  </span>
+  <span class="mascot__hint">DRAG? NO. CLICK.</span>
+</button>
+
+<!-- MINI WINDOW -->
+<aside class="mini" id="mini" aria-hidden="true" aria-label="小鲸窗" role="dialog">
+  <div class="mini__bar" id="miniDrag">
+    <div class="window-dots"><i></i><i></i><i></i></div>
+    <span>WHALE MINI / 小鲸窗</span>
+    <button class="mini__close" id="miniClose" type="button" aria-label="关闭小鲸窗"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="mini__tabs" role="tablist" aria-label="小鲸窗标签">
+    <button class="mini__tab is-active" type="button" role="tab" aria-selected="true" data-mini-tab="chat">问问鲸鱼娘</button>
+    <button class="mini__tab" type="button" role="tab" aria-selected="false" data-mini-tab="facts">1017 速查</button>
+  </div>
+  <div class="mini__body">
+    <div class="mini__panel is-on" data-mini-panel="chat">
+      <div class="mini__msgs" id="miniMsgs">
+        <div class="msg msg--bot"><span class="msg__ava"><svg><use href="#whale-mark"/></svg></span><p>嗨，我是这个 deck 里的原创鲸鱼娘。非官方、但很懂这次发布。想问什么？</p></div>
+      </div>
+      <div class="mini__suggest" id="miniSuggest">
+        <button type="button" data-q="为什么便宜？">为什么便宜？</button>
+        <button type="button" data-q="能超过 Opus 吗？">能超过 Opus 吗？</button>
+        <button type="button" data-q="鲸鱼娘是谁？">你是谁？</button>
+        <button type="button" data-q="许个愿">许个愿</button>
+      </div>
+      <form class="mini__form" id="miniForm">
+        <input id="miniInput" type="text" maxlength="60" placeholder="输入问题，按 Enter…" aria-label="给小鲸窗发消息">
+        <button type="submit" aria-label="发送"><svg><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="mini__foot">脚本互动 · 不联网 · 非官方 AI</div>
+    </div>
+    <div class="mini__panel" data-mini-panel="facts">
+      <div class="mini__facthead">1017 / 速查卡</div>
+      <dl class="facts-list">
+        <div><dt>模型</dt><dd>DeepSeek-V4.1-Flash-1017<br><small>2026.10.17 日期快照</small></dd></div>
+        <div><dt>DeepSWE</dt><dd>77.0% Pass@1 <small>max 档</small></dd></div>
+        <div><dt>单任务成本</dt><dd>≈ 1–2 元 <small>官方图 max 档</small></dd></div>
+        <div><dt>开源</dt><dd>MIT 权重 <small>HF / ModelScope</small></dd></div>
+        <div><dt>搜索</dt><dd>Search + Fetch<br><small>5 元 / 千次成功调用</small></dd></div>
+        <div><dt>提醒</dt><dd>官方自测，非独立结论。<br>HLE 仍落后 Claude 56.3。</dd></div>
+      </dl>
+      <button class="mini__source" type="button" data-open-sources>打开数据来源 <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+  <div class="mini__resize" aria-hidden="true"></div>
+</aside>
+
+<!-- OVERLAYS -->
+<div class="overlay" id="overview" aria-hidden="true">
+  <div class="overlay__scrim" data-close-overlay></div>
+  <div class="overlay__panel overview__panel" role="dialog" aria-modal="true" aria-label="幻灯片目录">
+    <div class="overlay__head"><span class="mono-tag">INDEX / 目录</span><button class="icon-btn" type="button" data-close-overlay aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <div class="overview__grid" id="overviewGrid"></div>
+    <div class="overlay__foot"><span>点击任意一页跳转 · <kbd>ESC</kbd> 关闭</span><span>14 SLIDES / ONE DECK</span></div>
+  </div>
+</div>
+
+<div class="overlay" id="sources" aria-hidden="true">
+  <div class="overlay__scrim" data-close-overlay></div>
+  <div class="overlay__panel sources__panel" role="dialog" aria-modal="true" aria-label="数据来源">
+    <div class="overlay__head"><span class="mono-tag">SOURCES / 来源与说明</span><button class="icon-btn" type="button" data-close-overlay aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <div class="sources__body">
+      <h3>数据来源</h3>
+      <ol class="source-list">
+        <li><span>01</span><a href="https://api-docs.deepseek.com/zh-cn/news/news261017/" target="_blank" rel="noopener">DeepSeek 官方发布：V4.1 Flash 新版本（2026.10.17）</a><small>Benchmark 表、性能—成本图、Search/Fetch API、开源地址</small></li>
+        <li><span>02</span><a href="https://api-docs.deepseek.com/news/news261017/" target="_blank" rel="noopener">DeepSeek API Docs / English release notes</a><small>英文版说明与评测框架备注</small></li>
+        <li><span>03</span><a href="https://m.thepaper.cn/newsDetail_forward_34271780" target="_blank" rel="noopener">澎湃新闻 / 钱江晚报：许愿式编程成真</a><small>发布节奏、案例描述与 6 元赠金等报道</small></li>
+        <li><span>04</span><a href="https://www.sohu.com/a/1089056453_260616" target="_blank" rel="noopener">澎湃新闻：DeepSeek 崩完后，果真上新了</a><small>宕机与发布背景</small></li>
+        <li><span>05</span><a href="https://m.thepaper.cn/newsDetail_forward_34260643" target="_blank" rel="noopener">DeepSeek 道歉，公布补偿方案</a><small>10.15 故障与 10.8—10.14 消耗金额补偿</small></li>
+        <li><span>06</span><a href="https://hub.baai.ac.cn/view/58788" target="_blank" rel="noopener">智源社区 / 新智元：DeepSeek 双王炸</a><small>任务成本区间、MIT 许可、案例细节</small></li>
+        <li><span>07</span><a href="https://news.qq.com/rain/a/20261017A0B4IS00" target="_blank" rel="noopener">腾讯新闻 / 凤凰网科技：新模型与成本竞争</a><small>「斩杀线」与行业分析背景</small></li>
+        <li><span>08</span><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">Hugging Face：DeepSeek-V4.1-Flash-1017</a><small>权重与许可信息</small></li>
+        <li><span>09</span><a href="https://github.com/TreapGoGo/deepseek-whale-girl" target="_blank" rel="noopener">社区项目：鲸鱼娘开源资产库（非官方）</a><small>社区鲸鱼娘二创背景参考；本 deck 的鲸鱼娘为原创 SVG 演绎，未使用其美术素材</small></li>
+        <li><span>10</span><a href="https://github.com/atelier-anchor/smiley-sans" target="_blank" rel="noopener">Smiley Sans 得意黑</a><small>标题字体，SIL Open Font License</small></li>
+      </ol>
+      <div class="sources__notes">
+        <h4>口径说明</h4>
+        <p>「掀翻」「斩杀线」是叙事化表达，不是对任何公司的胜负定论。Benchmark 为官方自测数据，性能—成本图中坐标位置经过近似换算，用于表达量级和相对关系；实际费用随任务、harness、重试次数与输出长度变化。DeepSeek 官方鲸鱼图标仅用于标识与互动，版权归 DeepSeek 所有。本作品为非官方、非商业演示。</p>
+        <p>字体：得意黑 / Archivo Black / Space Grotesk / DM Mono，均已嵌入。其余图形与鲸鱼娘插画为本次原创 SVG/CSS。</p>
+      </div>
+    </div>
+    <div class="overlay__foot"><span>最后更新：2026.10.18</span><span><kbd>S</kbd> 关闭</span></div>
+  </div>
+</div>
+
+<div class="overlay" id="helpOverlay" aria-hidden="true">
+  <div class="overlay__scrim" data-close-overlay></div>
+  <div class="overlay__panel help__panel" role="dialog" aria-modal="true" aria-label="操作说明">
+    <div class="overlay__head"><span class="mono-tag">KEYS / 操作</span><button class="icon-btn" type="button" data-close-overlay aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <div class="help__body">
+      <h3>这是一份可以玩的 PPT。</h3>
+      <div class="help__grid">
+        <div><kbd>→ / Space</kbd><span>下一页</span></div>
+        <div><kbd>← / PageUp</kbd><span>上一页</span></div>
+        <div><kbd>O</kbd><span>目录 / Overview</span></div>
+        <div><kbd>F</kbd><span>全屏演示</span></div>
+        <div><kbd>S</kbd><span>数据来源</span></div>
+        <div><kbd>M</kbd><span>音效开关</span></div>
+        <div><kbd>Esc</kbd><span>关闭弹层</span></div>
+        <div><span class="mouse-icon">↕</span><span>滚轮 / 滑动翻页</span></div>
+      </div>
+      <p class="help__tip">每一页都有小机关：预算滑块、Benchmark 分类、许愿小窗、翻牌、身份清单。右下角的鲸鱼娘随时可以叫出来。</p>
+      <button class="btn btn--primary" type="button" data-close-overlay>知道了，继续翻 <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
