@@ -374,3 +374,7 @@ flycheck_*.el
 # network security
 /network-security.data
 .metals/
+oplus_camera.apk
+oplus_camera_jadx/
+oplus_camera_jadx_res/
+apk_assets/
