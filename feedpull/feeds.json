@@ -1,0 +1,252 @@
+{
+  "defaults": {
+    "period": "day",
+    "concurrency": 4,
+    "timeout": 20,
+    "max_articles_per_feed": 15,
+    "body": true
+  },
+  "feeds": [
+    {
+      "name": "Phoronix",
+      "url": "https://www.phoronix.com/rss.php",
+      "tags": [
+        "linux",
+        "hardware",
+        "perf"
+      ]
+    },
+    {
+      "name": "LWN.net",
+      "url": "https://lwn.net/headlines/rss",
+      "tags": [
+        "kernel",
+        "deep"
+      ]
+    },
+    {
+      "name": "The Register",
+      "url": "https://www.theregister.com/headlines.atom",
+      "tags": [
+        "news",
+        "opinion"
+      ]
+    },
+    {
+      "name": "ServeTheHome",
+      "url": "https://www.servethehome.com/feed/",
+      "tags": [
+        "hardware",
+        "server"
+      ]
+    },
+    {
+      "name": "9to5Linux",
+      "url": "https://9to5linux.com/feed",
+      "tags": [
+        "linux",
+        "desktop"
+      ]
+    },
+    {
+      "name": "Linuxiac",
+      "url": "https://linuxiac.com/feed/",
+      "tags": [
+        "linux",
+        "news"
+      ]
+    },
+    {
+      "name": "OMG! Ubuntu",
+      "url": "https://www.omgubuntu.co.uk/feed",
+      "tags": [
+        "ubuntu",
+        "desktop"
+      ]
+    },
+    {
+      "name": "It's FOSS",
+      "url": "https://itsfoss.com/feed/",
+      "tags": [
+        "linux",
+        "howto"
+      ]
+    },
+    {
+      "name": "DistroWatch",
+      "url": "https://distrowatch.com/news/dw.xml",
+      "tags": [
+        "distro"
+      ]
+    },
+    {
+      "name": "GamingOnLinux",
+      "url": "https://www.gamingonlinux.com/article_rss.php",
+      "tags": [
+        "gaming"
+      ]
+    },
+    {
+      "name": "CNX Software",
+      "url": "https://www.cnx-software.com/feed/",
+      "tags": [
+        "embedded",
+        "arm",
+        "sbc"
+      ]
+    },
+    {
+      "name": "Slashdot Linux",
+      "url": "https://rss.slashdot.org/Slashdot/slashdotLinux",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "name": "Linux Journal",
+      "url": "https://www.linuxjournal.com/node/feed",
+      "tags": [
+        "linux",
+        "howto"
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com/rss",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "name": "OSChina 开源资讯",
+      "url": "https://www.oschina.net/news/rss",
+      "tags": [
+        "cn",
+        "news"
+      ]
+    },
+    {
+      "name": "Boiling Steam",
+      "url": "https://boilingsteam.com/feed/",
+      "tags": [
+        "porting",
+        "linux",
+        "proton"
+      ]
+    },
+    {
+      "name": "SteamDeckHQ",
+      "url": "https://steamdeckhq.com/feed/",
+      "tags": [
+        "porting",
+        "steamdeck"
+      ]
+    },
+    {
+      "name": "LinuxGameConsortium",
+      "url": "https://www.linuxgameconsortium.com/feed",
+      "tags": [
+        "porting",
+        "linux"
+      ]
+    },
+    {
+      "name": "Digital Foundry",
+      "url": "https://www.digitalfoundry.net/feed",
+      "tags": [
+        "porting",
+        "analysis"
+      ]
+    },
+    {
+      "name": "Eurogamer",
+      "url": "https://www.eurogamer.net/feed",
+      "tags": [
+        "porting",
+        "news"
+      ]
+    },
+    {
+      "name": "Time Extension",
+      "url": "https://www.timeextension.com/feeds/latest",
+      "tags": [
+        "porting",
+        "retro"
+      ]
+    },
+    {
+      "name": "Nintendo Everything",
+      "url": "https://www.nintendoeverything.com/feed/",
+      "tags": [
+        "porting",
+        "switch"
+      ]
+    },
+    {
+      "name": "Push Square",
+      "url": "https://www.pushsquare.com/feeds/latest",
+      "tags": [
+        "porting",
+        "playstation"
+      ]
+    },
+    {
+      "name": "Pure Xbox",
+      "url": "https://www.purexbox.com/feeds/latest",
+      "tags": [
+        "porting",
+        "xbox"
+      ]
+    },
+    {
+      "name": "RetroRGB",
+      "url": "https://www.retrorgb.com/feed",
+      "tags": [
+        "porting",
+        "retro"
+      ]
+    },
+    {
+      "name": "ScummVM",
+      "url": "https://www.scummvm.org/feeds/atom/",
+      "tags": [
+        "emulator"
+      ]
+    },
+    {
+      "name": "Dolphin (releases)",
+      "url": "https://github.com/dolphin-emu/dolphin/releases.atom",
+      "tags": [
+        "emulator"
+      ]
+    },
+    {
+      "name": "RPCS3 (releases)",
+      "url": "https://github.com/RPCS3/rpcs3/releases.atom",
+      "tags": [
+        "emulator"
+      ]
+    },
+    {
+      "name": "PCSX2 (releases)",
+      "url": "https://github.com/PCSX2/pcsx2/releases.atom",
+      "tags": [
+        "emulator"
+      ]
+    },
+    {
+      "name": "PPSSPP (releases)",
+      "url": "https://github.com/hrydgard/ppsspp/releases.atom",
+      "tags": [
+        "emulator"
+      ]
+    }
+  ]
+}

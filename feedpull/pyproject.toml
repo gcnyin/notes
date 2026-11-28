@@ -1,0 +1,12 @@
+[project]
+name = "feedpull"
+version = "0.1.0"
+description = "Pull RSS/Atom feeds into JSONL items + day/week/month markdown digests"
+requires-python = ">=3.11"
+dependencies = [
+    "feedparser>=6.0.11",
+    "trafilatura>=2.0.0",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizing Intelligence · 核心结论</title>
+<style>
+  :root{
+    --paper:#f7f4ed;
+    --paper-2:#efeade;
+    --ink:#16140f;
+    --muted:#6d6659;
+    --rule:#d8d0c0;
+    --blue:#1f4fd8;
+    --blue-soft:#e9edfb;
+    --green:#15803d;
+    --green-soft:#e7f3ea;
+    --red:#b8362c;
+    --red-soft:#f7e9e6;
+    --amber:#a86a12;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif CJK SC",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;scroll-snap-type:none}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#dbe3fb}
+
+  /* ---------- chrome ---------- */
+  .progress{position:fixed;inset:0 0 auto 0;height:2px;background:transparent;z-index:50}
+  .progress i{display:block;height:100%;width:0;background:var(--ink);transition:width .18s linear}
+  .chrome{
+    position:fixed;inset:0 0 auto 0;z-index:40;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px clamp(20px,4vw,64px);
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);pointer-events:none;
+    background:linear-gradient(to bottom,var(--paper) 55%,rgba(247,244,237,0));
+  }
+  .chrome b{color:var(--ink);font-weight:500}
+  .dots{
+    position:fixed;right:clamp(12px,2.2vw,30px);top:50%;transform:translateY(-50%);
+    z-index:45;display:flex;flex-direction:column;gap:10px;
+  }
+  .dots button{
+    width:7px;height:7px;padding:0;border:0;border-radius:50%;
+    background:#cdc5b5;cursor:pointer;transition:transform .2s,background .2s;
+  }
+  .dots button:hover{background:var(--ink)}
+  .dots button[aria-current="true"]{background:var(--ink);transform:scale(1.55)}
+  @media (max-width:820px){.dots{display:none}}
+
+  /* ---------- slides ---------- */
+  main{display:block}
+  .slide{
+    min-height:100svh;scroll-snap-align:start;
+    padding:clamp(76px,9vw,120px) clamp(22px,5vw,72px) clamp(48px,6vw,88px);
+    display:flex;flex-direction:column;justify-content:center;
+    max-width:1280px;margin:0 auto;position:relative;
+  }
+  .kicker{
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 18px;display:flex;gap:14px;align-items:baseline;
+  }
+  .kicker em{font-style:normal;color:var(--blue);letter-spacing:.06em}
+  h1,h2{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em;text-wrap:balance}
+  h2{font-size:clamp(30px,3.9vw,56px);max-width:22ch}
+  h2 .thin{color:var(--muted);font-weight:400}
+  .lede{font-size:clamp(16px,1.55vw,21px);color:#3d382e;max-width:62ch;margin:22px 0 0}
+  .rule{height:1px;background:var(--rule);border:0;margin:34px 0}
+  .foot{
+    position:absolute;left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);bottom:22px;
+    display:flex;justify-content:space-between;gap:16px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9a9283;
+  }
+  @media (max-width:640px){.foot{display:none}}
+
+  /* ---------- cover ---------- */
+  .cover{justify-content:space-between;padding-top:clamp(90px,12vh,150px)}
+  .cover .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+  }
+  .cover h1{
+    font-size:clamp(52px,8.4vw,118px);line-height:.96;letter-spacing:-.035em;margin:26px 0 10px;
+  }
+  .cover h1 span{display:block}
+  .cover .cn{font-family:var(--serif);font-size:clamp(19px,2.4vw,30px);color:var(--muted);letter-spacing:.06em;margin:0}
+  .cover .thesis{
+    margin:clamp(30px,5vh,54px) 0 0;max-width:30ch;
+    font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);line-height:1.5;
+  }
+  .cover .thesis b{box-shadow:inset 0 -.45em 0 var(--blue-soft)}
+  .cover .meta{
+    display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;
+    border-top:1px solid var(--rule);padding-top:18px;margin-top:clamp(30px,6vh,64px);
+  }
+  .cover .meta strong{color:var(--ink);font-weight:500}
+  .hint{margin-left:auto;display:flex;gap:8px;align-items:center;color:#8d8577}
+  .hint kbd{
+    font-family:var(--mono);font-size:11px;border:1px solid #c9c0ae;border-bottom-width:2px;
+    border-radius:3px;padding:1px 6px;color:#5d574b;background:#fbf9f3;
+  }
+
+  /* ---------- generic pieces ---------- */
+  .cols{display:grid;gap:clamp(24px,3.5vw,54px)}
+  .cols > *{min-width:0}
+  .map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .map-scroll svg{min-width:560px}
+  .map text{font-size:15px}
+  .map .big{font-size:19px}
+  .cols.two{grid-template-columns:1fr 1fr}
+  .cols.sidebar{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  @media (max-width:860px){.cols.two,.cols.sidebar{grid-template-columns:1fr}}
+
+  .stat{display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--ink);padding-top:12px}
+  .stat b{font-family:var(--serif);font-size:clamp(26px,2.8vw,40px);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--muted);line-height:1.45}
+
+  .chip{
+    display:inline-flex;align-items:baseline;gap:8px;
+    border:1px solid var(--rule);border-radius:999px;background:#fbf9f3;
+    padding:5px 12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:#4a4438;
+  }
+  .chip b{font-family:var(--sans);font-weight:600;font-size:13px;color:var(--ink)}
+
+  figure{margin:0}
+  figure img{display:block;width:100%;height:auto;max-height:46vh;object-fit:contain;background:#fff;border:1px solid var(--rule)}
+  figcaption{font-size:12px;color:var(--muted);line-height:1.5;margin-top:9px;max-width:70ch}
+
+  .note{
+    border-left:3px solid var(--blue);padding:2px 0 2px 16px;color:#3b362c;
+    font-family:var(--serif);font-size:clamp(16px,1.7vw,21px);line-height:1.55;
+  }
+  .muted{color:var(--muted)}
+  .small{font-size:14px;line-height:1.6}
+
+  /* ---------- 01 two knobs ---------- */
+  .knobs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 26px}
+  .knob{background:#fbf9f3;padding:20px 22px}
+  .knob h3{margin:0 0 4px;font-family:var(--serif);font-size:22px;font-weight:600}
+  .knob .en{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .knob p{margin:8px 0 0;font-size:14.5px;color:#4b453a}
+  .knob .tag{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--blue)}
+  .knob.scale .tag{color:var(--green)}
+  .formula{
+    font-family:var(--mono);font-size:clamp(12.5px,1.35vw,16px);letter-spacing:.01em;
+    background:var(--paper-2);border:1px solid var(--rule);padding:12px 16px;overflow-x:auto;white-space:nowrap;
+  }
+  @media (max-width:640px){.knobs{grid-template-columns:1fr}}
+
+  /* ---------- 02 regimes ---------- */
+  .regimes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:26px}
+  .regime{background:#fbf9f3;padding:16px 16px 18px;display:flex;flex-direction:column;gap:7px}
+  .regime h3{margin:0;font-family:var(--serif);font-size:18px;line-height:1.2}
+  .regime .def{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--blue);line-height:1.4}
+  .regime p{margin:0;font-size:12.5px;line-height:1.5;color:#4b453a}
+  .regime p b{font-weight:600;color:var(--ink)}
+  .regime.dark{background:var(--ink)}
+  .regime.dark h3,.regime.dark p b{color:#f7f4ed}
+  .regime.dark p{color:#bdb5a6}
+  .regime.dark .def{color:#9fb4f7}
+  .regimes.stack{grid-template-columns:1fr;margin-top:0}
+  .regimes.stack .regime{padding:13px 15px 15px}
+  .regimes.stack .regime h3{font-size:17px}
+  @media (max-width:900px){.regimes{grid-template-columns:1fr 1fr}.regimes.stack{grid-template-columns:1fr}}
+  @media (max-width:520px){.regimes{grid-template-columns:1fr}}
+
+  /* ---------- findings ---------- */
+  .finding{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+  .num{
+    font-family:var(--serif);font-size:clamp(40px,6vw,84px);line-height:.9;letter-spacing:-.04em;
+    color:transparent;-webkit-text-stroke:1.2px #b9b0a0;
+  }
+  .finding h2{font-size:clamp(26px,3.2vw,46px);max-width:24ch}
+  @media (max-width:640px){.num{font-size:38px}}
+
+  .bullets{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;max-width:66ch}
+  .bullets li{position:relative;padding-left:20px;font-size:clamp(15px,1.45vw,18px);color:#3b362c}
+  .bullets li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--ink)}
+  .bullets li b{font-weight:600}
+
+  /* ---------- mosaic svg / diagrams ---------- */
+  .diagram{width:100%;height:auto;display:block}
+  .diagram text{font-family:var(--mono);font-size:10px;letter-spacing:.02em;fill:var(--muted)}
+  .diagram .lbl{font-size:10.5px}
+  .diagram .big{font-family:var(--serif);font-size:13px;fill:var(--ink)}
+
+  /* ---------- paths ---------- */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:26px}
+  .path{background:#fbf9f3;padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px}
+  .path .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .path h3{margin:0;font-family:var(--serif);font-size:21px}
+  .path .meter{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+  .path p{margin:0;font-size:13.5px;line-height:1.55;color:#4b453a}
+  .path .big-n{font-family:var(--serif);font-size:28px;line-height:1;letter-spacing:-.02em}
+  .path.within .big-n{color:var(--blue)}
+  .path.across .big-n{color:var(--red)}
+  @media (max-width:860px){.paths{grid-template-columns:1fr}}
+
+  /* ---------- wage equation ---------- */
+  .eq{
+    display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:8px 0 4px;
+    font-family:var(--mono);font-size:clamp(11.5px,1.2vw,14.5px);
+  }
+  .eq .term{background:#fbf9f3;border:1px solid var(--rule);padding:10px 12px;line-height:1.45}
+  .eq .term.tech{border-top:3px solid var(--blue)}
+  .eq .term.reorg{border-top:3px solid var(--red)}
+  .eq .op{align-self:center;color:var(--muted)}
+  .eq .term small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:4px}
+
+  /* ---------- agenda / limits ---------- */
+  .two-list{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+  .two-list li{padding:12px 14px;background:#fbf9f3;border:1px solid var(--rule);font-size:13.8px;line-height:1.55;color:#3b362c}
+  .two-list li b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .section-h{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+
+  /* ---------- end ---------- */
+  .end{justify-content:center}
+  .end .statement{
+    font-family:var(--serif);font-size:clamp(36px,5.6vw,76px);line-height:1.16;letter-spacing:-.02em;
+    max-width:20ch;margin:0;
+  }
+  .end .statement em{font-style:normal;color:var(--blue)}
+  .states{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0}
+  .state{border:1px solid var(--rule);background:#fbf9f3;padding:10px 14px;font-size:13px;color:#4b453a}
+  .state b{display:block;font-family:var(--serif);font-size:17px;color:var(--ink)}
+  .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:11.5px}
+  .links a{color:var(--ink);text-decoration:none;border-bottom:1px solid #c8bfae;padding-bottom:1px}
+  .links a:hover{color:var(--blue);border-color:var(--blue)}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:520px){
+    body{font-size:15.5px}
+    .slide{padding-top:92px}
+    h2{max-width:none}
+    figure img{max-height:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="chrome">
+  <span><b>Organizing Intelligence</b> · arXiv 2611.05417</span>
+  <span id="counter">01 / 11</span>
+</header>
+
+<nav class="dots" aria-label="幻灯片导航"></nav>
+
+<main>
+
+  <!-- 1 cover -->
+  <section class="slide cover" id="s1" aria-label="封面">
+    <div>
+      <div class="eyebrow reveal">
+        <span>Google DeepMind</span><span>·</span><span>工作论文</span><span>·</span><span>2026-10-31</span>
+      </div>
+      <h1 class="reveal"><span>Organizing</span><span>Intelligence</span></h1>
+      <p class="cn reveal">组织智能：AI 何时真正改变经济</p>
+      <p class="thesis reveal">转型的开关，<b>不是模型分数</b>，而是协调能力是否越过规模报酬的临界点。</p>
+    </div>
+    <div class="meta reveal">
+      <span><strong>Alex Imas</strong> · <strong>Andrew Koh</strong> · <strong>Shane Legg</strong></span>
+      <span class="hint"><kbd>←</kbd><kbd>→</kbd> 或滚动</span>
+    </div>
+    <div class="foot"><span>Organizing Intelligence · 核心结论</span><span>CC BY 4.0 · 图为原文</span></div>
+  </section>
+
+  <!-- 2 problem -->
+  <section class="slide" id="s2" aria-label="问题">
+    <p class="kicker reveal"><em>00</em> 问题</p>
+    <h2 class="reveal">benchmark 测的是 agent，<br><span class="thin">竞争的单位是组织。</span></h2>
+    <p class="lede reveal">现有测量把智能压成一个孤立分数：单个模型、固定任务、静态结果。但经济产出发生在企业里——人机如何排序、企业多大、构成如何。</p>
+
+    <div class="cols two reveal" style="margin-top:clamp(26px,5vh,48px)">
+      <div>
+        <p class="section-h">被测量的</p>
+        <p style="font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.3;margin:0">孤立的单体能力</p>
+        <p class="small muted" style="margin:10px 0 0">固定任务、单次调用、与组织无关。分数可以继续涨，经济却几乎不动。</p>
+      </div>
+      <div>
+        <p class="section-h">被忽略的</p>
+        <p style="font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.3;margin:0">组织：规模 × 构成</p>
+        <p class="small muted" style="margin:10px 0 0">谁和谁被排进同一家企业、企业能长多大、人类在其中占多少。</p>
+      </div>
+    </div>
+
+    <hr class="rule reveal">
+    <p class="note reveal">论文把「智能」定义为达成目标的能力，然后把它放进企业竞争：能力决定谁被雇佣，组织决定产出多少。</p>
+    <div class="foot"><span>00 · 问题</span><span>capabilities → sorting → firms</span></div>
+  </section>
+
+  <!-- 3 two knobs -->
+  <section class="slide" id="s3" aria-label="能力分解">
+    <p class="kicker reveal"><em>01</em> 分解</p>
+    <h2 class="reveal">一个能力向量，两个经济旋钮。</h2>
+
+    <div class="knobs reveal" style="margin-top:26px">
+      <div class="knob">
+        <span class="en">Competence · y₁ … yₙ</span>
+        <h3>能力：平移水平</h3>
+        <p>写代码、写作、数学。更强的人或 AI 只把产出曲线整体抬高，不改变最优规模。</p>
+        <span class="tag">level effect</span>
+      </div>
+      <div class="knob scale">
+        <span class="en">Coordination · y∗</span>
+        <h3>协调：改变斜率</h3>
+        <p>沟通、理解规范、减少代理摩擦。它决定产出如何随人数放大，是规模报酬的指数。</p>
+        <span class="tag">scale effect</span>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(30px,5vh,50px)">
+      <div class="formula" style="font-size:clamp(15px,1.8vw,22px);text-align:center;padding:22px 16px">F(mν) / m = L(ȳ) × S(m, ȳ∗)</div>
+      <div class="cols two" style="margin-top:28px">
+        <p class="small muted" style="margin:0">企业人均产出 = 能力水平 × 规模形状。同一条「AI 更强」的新闻，可能只是左边在动，右边纹丝不动。</p>
+        <p class="small" style="margin:0;color:#3b362c">规模尾部 <span style="font-family:var(--mono);font-size:12.5px">F(mν) ∝ m<sup>γ</sup></span>：γ &lt; 1 次临界（复制扩张），γ &gt; 1 超临界（越长大越便宜）。</p>
+      </div>
+    </div>
+    <div class="foot"><span>01 · 分解</span><span>competence vs coordination</span></div>
+  </section>
+
+  <!-- 4 regimes -->
+  <section class="slide" id="s4" aria-label="四个区间">
+    <p class="kicker reveal"><em>02</em> 地图</p>
+    <h2 class="reveal">四个区间，四种经济。</h2>
+    <p class="lede reveal" style="margin-top:14px">按「是否强过最强人类」与「协调是否越过 1」切分。注意：supercooperative 是绝对指标，不是「比人类会协调」。</p>
+
+    <div class="cols sidebar reveal" style="margin-top:clamp(18px,3.5vh,32px);align-items:start">
+      <div>
+        <div class="map-scroll">
+        <svg class="diagram map" viewBox="0 0 760 470" role="img" aria-label="能力地图：四个区间与人类点位">
+          <rect x="90" y="40" width="610" height="340" fill="#fdfbf6" stroke="#d8d0c0"/>
+          <rect x="125" y="171" width="372" height="115" fill="#ece7da"/>
+          <rect x="497" y="171" width="203" height="209" fill="#e6ebfb"/>
+          <rect x="125" y="40" width="372" height="131" fill="#f8dfda"/>
+          <rect x="497" y="40" width="203" height="131" fill="#f1c4bd"/>
+
+          <text x="310" y="212" text-anchor="middle" class="big">Minimal AGI</text>
+          <text x="310" y="234" text-anchor="middle">强于平均 · 弱于包络</text>
+
+          <text x="598" y="252" text-anchor="middle" class="big">Supercompetent</text>
+          <text x="598" y="272" text-anchor="middle">全面超过最强人类</text>
+
+          <text x="310" y="98" text-anchor="middle" class="big">Supercooperative</text>
+          <text x="310" y="119" text-anchor="middle">γ &gt; 1 · 绝对指标</text>
+
+          <text x="598" y="98" text-anchor="middle" class="big">ASI</text>
+          <text x="598" y="119" text-anchor="middle">能力与协调双超</text>
+
+          <line x1="90" y1="171" x2="700" y2="171" stroke="#fdfbf6" stroke-width="2"/>
+          <line x1="497" y1="40" x2="497" y2="380" stroke="#fdfbf6" stroke-width="2"/>
+          <line x1="125" y1="40" x2="125" y2="380" stroke="#fdfbf6" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+          <line x1="90" y1="380" x2="700" y2="380" stroke="#b9b0a0"/>
+          <line x1="90" y1="40" x2="90" y2="380" stroke="#b9b0a0"/>
+
+          <text x="125" y="400" text-anchor="middle">1.69</text>
+          <text x="293" y="400" text-anchor="middle">5</text>
+          <text x="497" y="400" text-anchor="middle">9</text>
+          <text x="648" y="400" text-anchor="middle">12</text>
+          <text x="84" y="290" text-anchor="end">0.78</text>
+          <text x="84" y="175" text-anchor="end">1.0</text>
+
+          <text x="700" y="428" text-anchor="end">任务能力 competence →</text>
+          <text x="66" y="36">协调 coordination →</text>
+
+          <circle cx="105" cy="187" r="6" fill="#16140f"/>
+          <text x="105" y="212">coordinator</text>
+
+          <circle cx="131" cy="302" r="6" fill="#1f4fd8"/>
+          <text x="142" y="307">coder / writer</text>
+
+          <circle cx="289" cy="286" r="6" fill="#1f4fd8"/>
+          <circle cx="301" cy="286" r="6" fill="#15803d"/>
+          <text x="312" y="291">mosaic team</text>
+        </svg>
+        </div>
+        <p class="small muted" style="margin:10px 0 0">依原文 Figure 1 重绘。AI 落在灰色区域时：强于每个个体，仍弱于互补团队。</p>
+      </div>
+      <div class="regimes stack">
+        <div class="regime">
+          <h3>Minimal AGI</h3>
+          <span class="def">人类凸包内 · γ &lt; 1</span>
+          <p><b>~7 份拷贝</b>最优；复制扩张，价格趋近算力成本。全员就业，工资下降。</p>
+        </div>
+        <div class="regime">
+          <h3>Supercompetent</h3>
+          <span class="def">全面超过最强人类 · γ ≤ 1</span>
+          <p>每拷贝产出上升，<b>规模不变</b>；专家转利基，协调者变贵。</p>
+        </div>
+        <div class="regime dark">
+          <h3>Supercooperative</h3>
+          <span class="def">γ &gt; 1</span>
+          <p>深市场收敛为<b>一家巨型 AI 企业</b>；部分协调者失业。</p>
+        </div>
+        <div class="regime">
+          <h3>ASI</h3>
+          <span class="def">能力与协调双超</span>
+          <p>仍是一家巨型企业；专家留利基，协调者失业。</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>02 · 地图</span><span>fig. 1 · capability regimes</span></div>
+  </section>
+
+  <!-- 5 mosaic -->
+  <section class="slide" id="s5" aria-label="结论一 拼图智能">
+    <div class="finding">
+      <div class="num reveal">01</div>
+      <div>
+        <p class="kicker reveal">结论一</p>
+        <h2 class="reveal">拼图智能：互补的人，<br>能赢更强的 AI。</h2>
+        <p class="lede reveal">AI 在每个维度都可能更强，但人类能力的「锯齿」彼此错开；排序后形成的团队包络，可以高过任何单个人，也高过只有平均能力的 AI 拷贝。</p>
+
+        <div class="cols two" style="margin-top:clamp(18px,3.5vh,34px);align-items:center">
+          <div class="reveal">
+            <svg class="diagram" viewBox="0 0 460 330" role="img" aria-label="人类能力凸包示意：编码、写作、协调三类人构成三角形，AI 落在包络内部">
+              <line x1="60" y1="280" x2="440" y2="280" stroke="#b9b0a0"/>
+              <line x1="60" y1="280" x2="60" y2="40" stroke="#b9b0a0"/>
+              <text x="440" y="308" text-anchor="end">编码 →</text>
+              <text x="68" y="32">写作 →</text>
+
+              <path d="M95 268 L360 268 L95 70 Z" fill="#e9edfb" stroke="#1f4fd8" stroke-width="1.4" stroke-dasharray="5 4"/>
+              <text x="112" y="176" class="big">团队 &gt; 任何个人</text>
+
+              <circle cx="360" cy="268" r="7" fill="#1f4fd8"/>
+              <text x="350" y="294" text-anchor="end">coder</text>
+              <circle cx="95" cy="70" r="7" fill="#15803d"/>
+              <text x="107" y="64">writer</text>
+              <circle cx="95" cy="268" r="7" fill="#16140f"/>
+              <text x="60" y="296">coordinator</text>
+
+              <circle cx="245" cy="208" r="8" fill="#b8362c"/>
+              <text x="233" y="203" text-anchor="end" fill="#b8362c">minimal AGI</text>
+            </svg>
+            <p class="small muted" style="margin:10px 0 0">红点：minimal AGI —— 强于平均人类，仍弱于互补团队的能力包络。</p>
+          </div>
+          <div class="reveal">
+            <div class="stat" style="border-color:var(--blue)">
+              <b>1.8 → 5.0</b>
+              <span>同一批人：单体专家 1.8、协调者仅 1.0；排序成团队后 5.0</span>
+            </div>
+            <p class="small" style="margin:18px 0 0;color:#3b362c">机制不在「人更聪明」，而在<b>排序</b>：异质的人互补，AI 的拷贝共享同一组盲区。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>03 · mosaic intelligence</span><span>human hull vs AI point</span></div>
+  </section>
+
+  <!-- 6 lean firms -->
+  <section class="slide" id="s6" aria-label="结论二 企业更小">
+    <div class="finding">
+      <div class="num reveal">02</div>
+      <div>
+        <p class="kicker reveal">结论二</p>
+        <h2 class="reveal">能力变强，企业反而更小。</h2>
+        <p class="lede reveal">competence 只平移产出：同样多的人干更多的活，最优规模不动。真正变化的是构成——专家退到利基市场组队，协调者与 AI 搭配。</p>
+
+        <div class="cols two reveal" style="margin-top:clamp(18px,3.5vh,36px)">
+          <div class="stat">
+            <b>4.15 → 2.90</b>
+            <span>Minimal AGI 进入后，专家工资（无失业）</span>
+          </div>
+          <div class="stat">
+            <b>2.41 → 1.30</b>
+            <span>同期协调者工资；租金被可复制能力抹平</span>
+          </div>
+        </div>
+
+        <hr class="rule reveal">
+        <p class="note reveal">预测不是「更大的公司」，而是更精瘦的初创、更平的层级、对资深协调者更硬的需求——这与 2025–26 的企业侧数据一致。</p>
+
+        <div class="reveal" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">
+          <span class="chip"><b>−25%</b> AI-native 初创总人数</span>
+          <span class="chip"><b>−15%</b> 入门级/管理层占比</span>
+          <span class="chip"><b>~7</b> 份拷贝仍是 AI 企业最优规模</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>04 · lean firms</span><span>competence ⇒ composition, not size</span></div>
+  </section>
+
+  <!-- 7 phase transition -->
+  <section class="slide" id="s7" aria-label="结论三 相变">
+    <div class="finding">
+      <div class="num reveal">03</div>
+      <div>
+        <p class="kicker reveal">结论三</p>
+        <h2 class="reveal">协调越界，市场结构相变。</h2>
+        <p class="lede reveal">γ &lt; 1 时行业靠复制小企业扩张；γ 越过 1，人均产出随规模无界增长，深市场集中度趋于 1——科斯上限被从组织内部打破。</p>
+
+        <div class="cols sidebar" style="margin-top:clamp(16px,3vh,30px);align-items:center">
+          <div class="reveal">
+            <svg class="diagram" viewBox="0 0 520 310" role="img" aria-label="人均产出随企业规模：次临界先升后降，超临界持续上升">
+              <line x1="60" y1="250" x2="500" y2="250" stroke="#b9b0a0"/>
+              <line x1="60" y1="250" x2="60" y2="30" stroke="#b9b0a0"/>
+              <text x="500" y="278" text-anchor="end">企业规模 m →</text>
+              <text x="34" y="34">人均产出 →</text>
+
+              <path d="M64 242 C 118 112, 198 118, 300 198 S 340 226, 360 236" fill="none" stroke="#1f4fd8" stroke-width="2.2"/>
+              <circle cx="176" cy="146" r="4.5" fill="#1f4fd8"/>
+
+              <path d="M64 242 C 170 234, 330 140, 494 40" fill="none" stroke="#b8362c" stroke-width="2.2"/>
+
+              <g>
+                <line x1="64" y1="292" x2="90" y2="292" stroke="#1f4fd8" stroke-width="2.2"/>
+                <text x="98" y="296">γ &lt; 1：复制扩张</text>
+                <line x1="288" y1="292" x2="314" y2="292" stroke="#b8362c" stroke-width="2.2"/>
+                <text x="322" y="296">γ &gt; 1：越长大越便宜</text>
+              </g>
+            </svg>
+          </div>
+          <div class="reveal">
+            <p class="small" style="margin:0 0 14px;color:#3b362c"><b>机制是自增强的：</b>AI 协调更好 → 企业更大 → 大规模更看重协调 → 构成进一步偏向 AI。</p>
+            <div class="stat" style="border-color:var(--red)">
+              <b>0.48–0.68</b>
+              <span>当前多 agent 系统实测的规模指数 γ<sup>M</sup>，仍显著小于 1</span>
+            </div>
+            <p class="small muted" style="margin:14px 0 0">41–87% 的多 agent 工作流因协调失败；无协调蜂群把错误放大 17.2 倍。</p>
+          </div>
+        </div>
+
+        <p class="note reveal" style="margin-top:18px;border-color:var(--red)">打破科斯上限的力量来自组织内部，而不是市场摩擦消失。</p>
+      </div>
+    </div>
+    <div class="foot"><span>05 · phase transition</span><span>γ crosses one</span></div>
+  </section>
+
+  <!-- 8 displacement -->
+  <section class="slide" id="s8" aria-label="结论四 替代路径">
+    <div class="finding">
+      <div class="num reveal">04</div>
+      <div>
+        <p class="kicker reveal">结论四</p>
+        <h2 class="reveal">失业可以渐变，也可以跳变。</h2>
+        <p class="lede reveal">同样一条 AI 能力曲线，走哪条路径取决于人类是留在混合企业里，还是被纯 AI 企业整体挤出。</p>
+
+        <div class="paths reveal">
+          <div class="path within">
+            <div class="hd"><h3>企业内替代</h3><span class="meter">WITHIN-FIRM</span></div>
+            <p>混合企业里专家占比连续下降，工资被压在外部选项；没有失业跳变，只有缓慢的份额流失。</p>
+            <div class="big-n">4.58 → 0</div>
+            <p class="meter">专家数，随能力从 3 → 3.4 平滑下降（AI 协调 0.96 &lt; 人类 0.97）</p>
+          </div>
+          <div class="path across">
+            <div class="hd"><h3>企业间替代</h3><span class="meter">ACROSS-FIRM</span></div>
+            <p>纯人类企业被更便宜的 AI 企业整体挤出：某一点上，就业从满员直接归零，工资溢价瞬间消失。</p>
+            <div class="big-n">12 → 0</div>
+            <p class="meter">专家数，在协调约 0.85 处跳变（任务能力固定为 4）</p>
+          </div>
+        </div>
+
+        <p class="note reveal" style="margin-top:20px">政策含义：同样的失业总量，两条路径的痛苦程度与可逆性完全不同。要跟踪企业分布，而不只是总就业。</p>
+      </div>
+    </div>
+    <div class="foot"><span>06 · displacement</span><span>gradual vs sudden</span></div>
+  </section>
+
+  <!-- 9 wages -->
+  <section class="slide" id="s9" aria-label="结论五 工资分解">
+    <div class="finding">
+      <div class="num reveal">05</div>
+      <div>
+        <p class="kicker reveal">结论五</p>
+        <h2 class="reveal">工资 = 技术效应 + 重组效应。</h2>
+        <p class="lede reveal">技术效应只改「AI 更强」，重组效应是企业随之改规模、改机器占比、改人类技能组合。均衡最大化总剩余，而不是每个工人的工资——所以重组项消不掉。</p>
+
+        <div class="eq reveal" style="margin-top:clamp(18px,3.5vh,34px)">
+          <div class="term tech">∂<sub>θ</sub>b<sub>f</sub>(yⁱ)<small>technology</small></div>
+          <div class="op">+</div>
+          <div class="term reorg">∂<sub>m</sub>b<sub>f</sub> · dm/dθ<small>firm size</small></div>
+          <div class="op">+</div>
+          <div class="term reorg">∂<sub>s</sub>b<sub>f</sub> · ds/dθ<small>machine share</small></div>
+          <div class="op">+</div>
+          <div class="term reorg">∇b<sub>f</sub> · dȳ<sup>H</sup>/dθ<small>human mix</small></div>
+        </div>
+
+        <ul class="bullets reveal">
+          <li><b>一阶改变：</b>重组不是二阶修正，可以直接改写工资，甚至反转技术效应的符号。</li>
+          <li><b>先升后降：</b>企业变大先抬高人类协调的价值，AI 协调继续进步再把它抹掉。</li>
+          <li><b>小雇主放大：</b>一个小雇主消失对工资的影响，可以远超它的产出份额。</li>
+        </ul>
+
+        <p class="note reveal" style="margin-top:26px">所以，「AI 让某项技能更值钱」与「AI 让掌握该技能的人工资上涨」可以方向相反。</p>
+      </div>
+    </div>
+    <div class="foot"><span>07 · wage decomposition</span><span>technology + reorganization</span></div>
+  </section>
+
+  <!-- 10 agenda / limits -->
+  <section class="slide" id="s10" aria-label="度量与局限">
+    <p class="kicker reveal"><em>08</em> 边界</p>
+    <h2 class="reveal">该测什么，<br><span class="thin">以及这篇论文没说什么。</span></h2>
+
+    <div class="cols two reveal" style="margin-top:clamp(20px,4vh,38px)">
+      <div>
+        <p class="section-h">度量议程</p>
+        <ul class="two-list">
+          <li><b>benchmark</b>固定每拷贝算力，测产出随相同 AI 拷贝数的放大。</li>
+          <li><b>企业口径</b>m<sub>f</sub> = 人力 + 租用算力，跟踪人力支出 / AI 支出。</li>
+          <li><b>分布</b>AI-only、AI-native、混合、纯人类企业的横截面。</li>
+          <li><b>面板</b>雇主–雇员数据，分离技术效应与重组效应。</li>
+        </ul>
+      </div>
+      <div>
+        <p class="section-h">局限</p>
+        <ul class="two-list">
+          <li><b>渐近结论</b>相变在 N → ∞ 的深市场极限下成立，有限市场是平滑的。</li>
+          <li><b>静态</b>没有转移动态、调整成本、创新反馈；AI 能力外生。</li>
+          <li><b>约化形式</b>协调是一个标量，企业内部组织仍是黑箱。</li>
+          <li><b>证据</b>经验数据早期且多为相关性；示例参数为讲清机制而设。</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note reveal" style="margin-top:24px">整篇的相变依赖一个「如果」：AI 协调能达到 γ &gt; 1。当前所有证据都指向 γ &lt; 1。若始终次临界，结论退化为「更精瘦的企业 + 工资压缩」，没有相变。</p>
+    <div class="foot"><span>08 · agenda &amp; limits</span><span>what the model does not say</span></div>
+  </section>
+
+  <!-- 11 end -->
+  <section class="slide end" id="s11" aria-label="总结">
+    <p class="kicker reveal"><em>09</em> 一句话</p>
+    <p class="statement reveal">不是「AI 多强」，<br>而是「AI 多<em>会协作</em>」。</p>
+    <div class="states reveal">
+      <div class="state"><b>复制</b>γ &lt; 1：小企业重复扩张</div>
+      <div class="state"><b>精瘦</b>能力上升：企业更小、构成先变</div>
+      <div class="state"><b>集中</b>γ &gt; 1：一家巨企重写市场</div>
+    </div>
+    <div class="links reveal">
+      <a href="https://arxiv.org/abs/2611.05417">arXiv:2611.05417</a>
+      <a href="https://arxiv.org/pdf/2611.05417v1">PDF</a>
+      <a href="organizing-intelligence.md">阅读笔记</a>
+      <span class="muted" style="margin-left:auto">Imas · Koh · Legg</span>
+    </div>
+    <div class="foot"><span>09 · 一句话</span><span>Organizing Intelligence</span></div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsNav = document.querySelector('.dots');
+  const counter = document.getElementById('counter');
+  const bar = document.querySelector('.progress i');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+
+  // dots
+  slides.forEach((s, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', '第 ' + (idx + 1) + ' 页');
+    b.addEventListener('click', () => go(idx));
+    dotsNav.appendChild(b);
+  });
+  const dots = Array.from(dotsNav.children);
+
+  function go(idx){
+    idx = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[idx].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+    if (history.replaceState) history.replaceState(null, '', '#s' + (idx + 1));
+    current = idx;
+    paint();
+  }
+  function paint(){
+    counter.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+    dots.forEach((d,i) => d.setAttribute('aria-current', i === current ? 'true' : 'false'));
+  }
+
+  // reveal + active slide
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('in');
+    });
+  }, {threshold: 0.22});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const vis = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > 0.5) {
+        const idx = slides.indexOf(e.target);
+        if (idx !== -1 && idx !== current) { current = idx; paint(); }
+      }
+    });
+  }, {threshold: [0.5, 0.75]});
+  slides.forEach(s => vis.observe(s));
+
+  // progress on scroll
+  function onScroll(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => { onScroll(); ticking = false; });
+    }
+  }, {passive: true});
+  onScroll();
+
+  // keyboard
+  window.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    const next = ['ArrowRight','ArrowDown','PageDown',' '];
+    const prev = ['ArrowLeft','ArrowUp','PageUp'];
+    if (next.includes(e.key)) { e.preventDefault(); go(current + 1); }
+    else if (prev.includes(e.key)) { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  // deep link: #s3 opens slide 3
+  function fromHash(){
+    const m = location.hash.match(/^#s(\d+)$/);
+    if (!m) return;
+    const idx = Math.min(slides.length - 1, Math.max(0, parseInt(m[1], 10) - 1));
+    const de = document.documentElement;
+    const prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';
+    slides[idx].scrollIntoView({behavior: 'auto', block: 'start'});
+    de.style.scrollBehavior = prev;
+    current = idx; paint();
+  }
+  window.addEventListener('load', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  paint();
+})();
+</script>
+</body>
+</html>

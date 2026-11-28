@@ -134,4 +134,19 @@ updated: 2026-11-27
 
 ---
 
+## 七、原始材料存档（本地）
+
+上面偏「理念与原则」。原始材料已按来源抓取存档在 [poteto/](./poteto/) 目录：
+
+| 材料 | 路径 | 说明 |
+| :--- | :--- | :--- |
+| pstack 全量文本快照 | [poteto/pstack/](./poteto/pstack/) | MIT，v0.15.48，commit `b7b93c3`；只收 Markdown，配图与脚本未收录 |
+| Grok Bot 长文全文 | [poteto/grok-bot/automate-anything-with-grok-bot.md](./poteto/grok-bot/automate-anything-with-grok-bot.md) | 2026-11-18，另一套面向「怎么用这种机器人」的方法 |
+| 两套方法论对照 + 阅读路径 | [poteto/README.md](./poteto/README.md) | 含 pstack 的 review 三条硬规矩、autopilot 两档、Grok Bot 七步 |
+| 来源、版本与未存档清单 | [poteto/SOURCES.md](./poteto/SOURCES.md) | 抓取时间、commit、排除规则 |
+
+三条线索的分工：本笔记讲「为什么」，pstack 快照给「怎么做」，Grok Bot 长文是给自动化使用者的同一套思路。
+
+---
+
 > **附注（同名区分）**：GitHub 上另有一个 Go 语言轻量级 Web API 框架 `poteto-go/poteto`，与上述 Lauren Tan（`@poteto`）的 AI 工程方法论及工具生态无关。
