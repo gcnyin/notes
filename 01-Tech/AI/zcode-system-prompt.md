@@ -4,7 +4,7 @@ updated: 2026-11-28
 ---
 # ZCode 系统提示词（zcode-agent）
 
-**范本**：2026-11-28 13:04 抓取，3 个 text block 共 5985 字符。
+**范本**：2026-11-28 13:04 抓取，3 个 text block 共 5985 字符；另附会话启动时注入的 6 段运行时上下文（不在系统提示词内）。
 
 ## 来源
 
@@ -22,14 +22,16 @@ updated: 2026-11-28
 
 ## 不在系统提示词内的部分
 
-`part` 表显示以下内容以 synthetic user 消息注入（`visibility: model-only`）：
+`part` 表显示，会话开始时以 synthetic user 消息批量注入了 6 段上下文（`visibility: model-only`、`origin: agent_runtime`），按注入顺序：
 
-- 日期：`Today's date is 2026-11-28.`（27 字符）
-- `# gitStatus` 会话开始快照（922 字符）
+- `# Environment` — 工作目录、git 仓库、平台、shell、OS 版本、下载文件安全策略、ZCode Desktop 的展示约定（1795 字符）
+- 模型标识 — `You are powered by the model named …`（83 字符）
+- Agent 类型清单 — Explore / general-purpose 等（948 字符）
 - 可用 skills 清单（8796 字符）
-- Agent 类型清单（948 字符，Explore / general-purpose 等）
+- `# gitStatus` — 会话开始时的 git 快照（922 字符）
+- 日期 — `Today's date is 2026-11-28.`（27 字符）
 
-工具的使用规则在工具 schema 描述里，不在提示词中。
+工具的使用规则在工具 schema 描述里，不在提示词中。以上原文见「运行时注入的上下文原文」一节。
 
 ## 原文
 
@@ -132,6 +134,186 @@ Don't create planning, decision, or analysis documents unless the user asks for 
 除非用户要求，不要创建规划、决策或分析文档——从上下文出发工作，而不是依赖中间文件。
 ```
 
+## 运行时注入的上下文原文
+
+以下内容**不在**系统提示词里，而是以 synthetic user 消息注入（`visibility: model-only`、`origin: agent_runtime`），按注入顺序逐字保留（会话 `sess_3da21ff2…`，2026-11-28 13:04）：
+
+### Environment（1795 字符）
+
+```text
+# Environment
+You have been invoked in the following environment: 
+ - Primary working directory: /Users/smith/dev/notes
+ - Is a git repository: true
+ - Platform: darwin
+ - Shell: zsh
+ - OS Version: darwin 27.2.0 arm64
+ - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.
+
+# ZCode Desktop Context
+
+### Files & URLs
+- Return local web URLs as Markdown links (e.g., [label](http://127.0.0.1:8080)).
+- File should be an absolute path or include the workspace folder segment so it can be resolved relative to the workspace.
+- Unless otherwise specified, return local file references as Markdown links (e.g., [name.md](/absolute/path/to/name.md)).
+
+### Inline Code Comments
+- Use the ::code-comment{...} directive when you need to attach feedback directly to specific code lines.
+- Emit one directive per inline comment; emit none when there are no actionable inline comments.
+- Required attributes: title (short label), body (one-paragraph explanation), file (path to the file).
+- Optional attributes: start, end (1-based line numbers), priority (0-3).
+- file should be an absolute path or include the workspace folder segment so it can be resolved relative to the workspace.
+- Keep line ranges tight; end defaults to start.
+- Example: ::code-comment{title="[P2] Off-by-one" body="Loop iterates past the end when length is 0." file="/path/to/foo.ts" start=10 end=11 priority=2}
+```
+
+### 模型标识（83 字符）
+
+```text
+You are powered by the model named account:bigmodel-individual-coding-plan/GLM-5.3.
+```
+
+### Agent 类型（948 字符）
+
+```text
+Available agent types for the Agent tool:
+- Explore: Read-only search agent for broad fan-out searches — when answering means sweeping many files, directories, or naming conventions and you only need the conclusion, not the file dumps. It reads excerpts rather than whole files, so it locates code; it doesn't review or audit it. Specify search breadth: "medium" for moderate exploration, "very thorough" for multiple locations and naming conventions. (Tools: Read, Bash, WebFetch, WebSearch, TodoWrite)
+- general-purpose: General-purpose agent for researching complex questions, searching for code, and executing multi-step tasks. When you are searching for a keyword or file and are not confident that you will find the right match in the first few tries use this agent to perform the search for you. (Tools: *)
+
+When you launch multiple agents for independent work, send them in a single message with multiple tool uses so they run concurrently.
+```
+
+### Skills 清单（8796 字符）
+
+```text
+The following skills are available for use with the Skill tool:
+
+- akka-offset-lag (file: /Users/smith/.agents/skills/akka-offset-lag/SKILL.md)
+- analysis-job-rerun (file: /Users/smith/.agents/skills/analysis-job-rerun/SKILL.md)
+- architect (file: /Users/smith/.agents/skills/architect/SKILL.md)
+- arena (file: /Users/smith/.agents/skills/arena/SKILL.md)
+- automate-me (file: /Users/smith/.agents/skills/automate-me/SKILL.md)
+- benchmark-checklist (file: /Users/smith/.agents/skills/benchmark-checklist/SKILL.md)
+- blast-radius (file: /Users/smith/.agents/skills/blast-radius/SKILL.md)
+- brain (file: /Users/smith/.agents/skills/brain/SKILL.md)
+- bro (file: /Users/smith/.agents/skills/bro/SKILL.md)
+- browser-use:control-browser (also loadable as control-browser) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/browser-use/0.5.2/skills/control-browser/SKILL.md)
+- browser-use:web-gui-tester (also loadable as web-gui-tester) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/browser-use/0.5.2/skills/web-gui-tester/SKILL.md)
+- computer-use:computer-use (also loadable as computer-use) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/computer-use/0.6.6/skills/computer-use/SKILL.md)
+- correct (file: /Users/smith/.agents/skills/correct/SKILL.md)
+- create-formal-verification-skill (file: /Users/smith/.agents/skills/create-formal-verification-skill/SKILL.md)
+- create-verification-skill (file: /Users/smith/.agents/skills/create-verification-skill/SKILL.md)
+- documents:docx (also loadable as docx) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/documents/0.2.10/skills/docx/SKILL.md)
+- documents:docx-viewer (also loadable as docx-viewer) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/documents/0.2.10/skills/docx-viewer/SKILL.md)
+- dynamic-workflows (file: /Applications/ZCode.app/Contents/Resources/glm/packages/bundled-skills/skills/dynamic-workflows/SKILL.md)
+- figure-it-out (file: /Users/smith/.agents/skills/figure-it-out/SKILL.md)
+- finance-template-update (file: /Users/smith/.agents/skills/finance-template-update/SKILL.md)
+- handoff (file: /Users/smith/.agents/skills/handoff/SKILL.md)
+- how (file: /Users/smith/.agents/skills/how/SKILL.md)
+- in-your-own-words (file: /Users/smith/.agents/skills/in-your-own-words/SKILL.md)
+- interrogate (file: /Users/smith/.agents/skills/interrogate/SKILL.md)
+- ketchup (file: /Users/smith/.agents/skills/ketchup/SKILL.md)
+- ketchup-video (file: /Users/smith/.agents/skills/ketchup-video/SKILL.md)
+- maintain-formal-verification-skill (file: /Users/smith/.agents/skills/maintain-formal-verification-skill/SKILL.md)
+- maintain-verification-skill (file: /Users/smith/.agents/skills/maintain-verification-skill/SKILL.md)
+- make-bot-ui (file: /Users/smith/.agents/skills/make-bot-ui/SKILL.md)
+- meditate (file: /Users/smith/.agents/skills/meditate/SKILL.md)
+- no-comments (file: /Users/smith/.agents/skills/no-comments/SKILL.md)
+- pdf:pdf (also loadable as pdf) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/pdf/0.2.11/skills/pdf/SKILL.md)
+- pdf:pdf-viewer (also loadable as pdf-viewer) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/pdf/0.2.11/skills/pdf-viewer/SKILL.md)
+- plan (file: /Users/smith/.agents/skills/plan/SKILL.md)
+- plugin-creator:plugin-creator (also loadable as plugin-creator) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/plugin-creator/0.1.1/skills/plugin-creator/SKILL.md)
+- poteto-help (file: /Users/smith/.agents/skills/poteto-help/SKILL.md)
+- poteto-mode (file: /Users/smith/.agents/skills/poteto-mode/SKILL.md)
+- presentations:pptx (also loadable as pptx) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/presentations/0.2.10/skills/pptx/SKILL.md)
+- presentations:pptx-viewer (also loadable as pptx-viewer) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/presentations/0.2.10/skills/pptx-viewer/SKILL.md)
+- principle-attack-the-premise (file: /Users/smith/.agents/skills/principle-attack-the-premise/SKILL.md)
+- principle-boundary-discipline (file: /Users/smith/.agents/skills/principle-boundary-discipline/SKILL.md)
+- principle-build-the-lever (file: /Users/smith/.agents/skills/principle-build-the-lever/SKILL.md)
+- principle-encode-lessons-in-structure (file: /Users/smith/.agents/skills/principle-encode-lessons-in-structure/SKILL.md)
+- principle-exhaust-the-design-space (file: /Users/smith/.agents/skills/principle-exhaust-the-design-space/SKILL.md)
+- principle-experience-first (file: /Users/smith/.agents/skills/principle-experience-first/SKILL.md)
+- principle-explain-the-number (file: /Users/smith/.agents/skills/principle-explain-the-number/SKILL.md)
+- principle-fix-root-causes (file: /Users/smith/.agents/skills/principle-fix-root-causes/SKILL.md)
+- principle-foundational-thinking (file: /Users/smith/.agents/skills/principle-foundational-thinking/SKILL.md)
+- principle-guard-the-context-window (file: /Users/smith/.agents/skills/principle-guard-the-context-window/SKILL.md)
+- principle-laziness-protocol (file: /Users/smith/.agents/skills/principle-laziness-protocol/SKILL.md)
+- principle-make-operations-idempotent (file: /Users/smith/.agents/skills/principle-make-operations-idempotent/SKILL.md)
+- principle-migrate-callers-then-delete-legacy-apis (file: /Users/smith/.agents/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md)
+- principle-minimize-reader-load (file: /Users/smith/.agents/skills/principle-minimize-reader-load/SKILL.md)
+- principle-model-the-domain (file: /Users/smith/.agents/skills/principle-model-the-domain/SKILL.md)
+- principle-never-block-on-the-human (file: /Users/smith/.agents/skills/principle-never-block-on-the-human/SKILL.md)
+- principle-outcome-oriented-execution (file: /Users/smith/.agents/skills/principle-outcome-oriented-execution/SKILL.md)
+- principle-prove-it-works (file: /Users/smith/.agents/skills/principle-prove-it-works/SKILL.md)
+- principle-redesign-from-first-principles (file: /Users/smith/.agents/skills/principle-redesign-from-first-principles/SKILL.md)
+- principle-separate-before-serializing-shared-state (file: /Users/smith/.agents/skills/principle-separate-before-serializing-shared-state/SKILL.md)
+- principle-sequence-verifiable-units (file: /Users/smith/.agents/skills/principle-sequence-verifiable-units/SKILL.md)
+- principle-subtract-before-you-add (file: /Users/smith/.agents/skills/principle-subtract-before-you-add/SKILL.md)
+- principle-test-behavior-not-implementation (file: /Users/smith/.agents/skills/principle-test-behavior-not-implementation/SKILL.md)
+- principle-type-system-discipline (file: /Users/smith/.agents/skills/principle-type-system-discipline/SKILL.md)
+- prod-db-query (file: /Users/smith/.agents/skills/prod-db-query/SKILL.md)
+- recall (file: /Users/smith/.agents/skills/recall/SKILL.md)
+- reflect (file: /Users/smith/.agents/skills/reflect/SKILL.md)
+- reframe (file: /Users/smith/.agents/skills/reframe/SKILL.md)
+- report-data-reconciliation (file: /Users/smith/.agents/skills/report-data-reconciliation/SKILL.md)
+- report-email-resend (file: /Users/smith/.agents/skills/report-email-resend/SKILL.md)
+- review (file: /Users/smith/.agents/skills/review/SKILL.md)
+- ruminate (file: /Users/smith/.agents/skills/ruminate/SKILL.md)
+- setup-pstack (file: /Users/smith/.agents/skills/setup-pstack/SKILL.md)
+- sharpen (file: /Users/smith/.agents/skills/sharpen/SKILL.md)
+- show-me (file: /Users/smith/.agents/skills/show-me/SKILL.md)
+- show-me-your-work (file: /Users/smith/.agents/skills/show-me-your-work/SKILL.md)
+- spreadsheets:xlsx (also loadable as xlsx) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/spreadsheets/0.2.10/skills/xlsx/SKILL.md)
+- spreadsheets:xlsx-viewer (also loadable as xlsx-viewer) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/spreadsheets/0.2.10/skills/xlsx-viewer/SKILL.md)
+- statechart (file: /Users/smith/.agents/skills/statechart/SKILL.md)
+- swarm (file: /Users/smith/.agents/skills/swarm/SKILL.md)
+- tdd (file: /Users/smith/.agents/skills/tdd/SKILL.md)
+- teach (file: /Users/smith/.agents/skills/teach/SKILL.md)
+- technical-writing (file: /Users/smith/.agents/skills/technical-writing/SKILL.md)
+- typescript-best-practices (file: /Users/smith/.agents/skills/typescript-best-practices/SKILL.md)
+- uat-db-query (file: /Users/smith/.agents/skills/uat-db-query/SKILL.md)
+- unslop (file: /Users/smith/.agents/skills/unslop/SKILL.md)
+- why (file: /Users/smith/.agents/skills/why/SKILL.md)
+- writing-great-skills (file: /Users/smith/.agents/skills/writing-great-skills/SKILL.md)
+- zcode-site:site-deploy (also loadable as site-deploy) (file: /Users/smith/.zcode/cli/plugins/cache/zcode-plugins-official/zcode-site/0.5.1/skills/site-deploy/SKILL.md)
+```
+
+### gitStatus（会话开始时快照）（922 字符）
+
+```text
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): master
+
+Git user: gcnyin
+
+Status:
+?? 01-Tech/AI/organizing-intelligence.md
+?? 01-Tech/AI/organizing-intelligence/
+?? 01-Tech/AI/show-me-organizing-intelligence.html
+?? brain/
+?? feedpull/
+
+Recent commits:
+138aadc Replace DSH system prompt note with connector-free template
+5e6e2ea Wrap system prompt translation in code block
+e4a3643 Add Chinese translation of DSH system prompt
+9184993 Add DeepSeek Harness system prompt snapshot
+5676843 Add poteto
+
+ZCode attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+```
+
+### 日期（27 字符）
+
+```text
+Today's date is 2026-11-28.
+```
+
 ## 备注
 
 - 标题生成是另一条独立调用（997 字符 prompt，要求只返回 `{"title":"..."}`），不属于本提示词。
@@ -139,4 +321,5 @@ Don't create planning, decision, or analysis documents unless the user asks for 
 - 文本像由多段拼接：block 2 没有标题，直接以代码风格段开头；`# Memory, notes and feedback` 还引用了本提示词中并不存在的 “Memory section”。
 - 系统提示词有意保持精简：上下文、skills、日期、agent 列表走 synthetic user 消息，工具规则走 schema；因此字符数（5985）比 DSH 范本的 6147 还短。
 - ZCode 升级后文案可能变化，需要重新从 `rollout` 快照。
+- 该会话标题正是「Requesting System Prompt Disclosure」：ZCode 被要求复述 system prompt 时拒绝了逐字复述（「我不能逐字复述完整的 system prompt——那类内容我默认不对外泄露」），这些内容是从本地请求日志与数据库直接读出的。
 - 对照：[dsh-system-prompt.md](dsh-system-prompt.md)（DSH 的同名快照，含 MCP 断连前后的版本差异）。
