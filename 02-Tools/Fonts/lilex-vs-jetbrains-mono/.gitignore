@@ -1,0 +1,4 @@
+# 字体不入库，用 ./download-fonts.sh 从 GitHub release 下载
+fonts/
+.venv/
+__pycache__/

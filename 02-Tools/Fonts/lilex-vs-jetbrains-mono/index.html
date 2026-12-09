@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lilex vs JetBrains Mono</title>
+<style>
+  @font-face { font-family: "Lilex"; src: url("fonts/Lilex-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Lilex"; src: url("fonts/Lilex-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Lilex"; src: url("fonts/Lilex-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Lilex"; src: url("fonts/Lilex-Italic.ttf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "JBMono"; src: url("fonts/JetBrainsMono-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "JBMono"; src: url("fonts/JetBrainsMono-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "JBMono"; src: url("fonts/JetBrainsMono-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "JBMono"; src: url("fonts/JetBrainsMono-Italic.ttf"); font-weight: 400; font-style: italic; }
+
+  :root {
+    --bg: #0c0d10; --panel: #181a1e; --head: #21242a; --grid: #2c3038;
+    --fg: #dee2e8; --dim: #78808c; --acc: #8cbeff;
+    --lilex: #ff786e; --jbm: #5adceb;
+    --size: 16px; --lh: 1.55; --weight: 400;
+  }
+  body.light {
+    --bg: #e9eaee; --panel: #ffffff; --head: #f0f1f5; --grid: #d8dbe2;
+    --fg: #1c2026; --dim: #6b7280; --acc: #2563c9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Lilex", monospace; font-size: 14px; line-height: 1.6;
+  }
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 28px 24px 80px; }
+  h1 { font-size: 26px; margin: 0 0 4px; font-weight: 700; }
+  h1 .lx { color: var(--lilex); } h1 .jb { color: var(--jbm); }
+  .sub { color: var(--dim); margin-bottom: 22px; }
+  h2 { font-size: 17px; margin: 44px 0 6px; color: var(--acc); }
+  .note { color: var(--dim); font-size: 13px; margin: 0 0 14px; }
+  .note b { color: var(--fg); font-weight: 500; }
+
+  /* metrics table */
+  table.metrics { border-collapse: collapse; margin: 14px 0 6px; font-size: 13px; }
+  table.metrics th, table.metrics td { border: 1px solid var(--grid); padding: 6px 14px; text-align: left; }
+  table.metrics th { background: var(--head); color: var(--acc); font-weight: 500; }
+  table.metrics td.num { text-align: right; }
+  .win { color: var(--jbm); }
+
+  /* controls */
+  .controls {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+    background: var(--head); border: 1px solid var(--grid); border-radius: 8px;
+    padding: 10px 16px; margin: 18px 0;
+  }
+  .controls label { color: var(--dim); display: flex; gap: 8px; align-items: center; }
+  .controls output { color: var(--fg); min-width: 44px; }
+  input[type=range] { accent-color: var(--acc); width: 130px; }
+  select, button {
+    background: var(--panel); color: var(--fg); border: 1px solid var(--grid);
+    border-radius: 5px; padding: 3px 8px; font-family: inherit; font-size: 13px; cursor: pointer;
+  }
+  input[type=checkbox] { accent-color: var(--acc); }
+
+  /* live panels */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 1000px) { .duo { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--grid); border-radius: 8px; overflow: hidden; }
+  .panel .phead {
+    background: var(--head); padding: 8px 16px; border-bottom: 1px solid var(--grid);
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .phead .name { font-weight: 700; }
+  .panel.lilex .name { color: var(--lilex); }
+  .panel.jbm .name { color: var(--jbm); }
+  .phead .meta { color: var(--dim); font-size: 12px; }
+  pre.code {
+    margin: 0; padding: 14px 18px; overflow-x: auto; tab-size: 2;
+    font-size: var(--size); line-height: var(--lh); font-weight: var(--weight);
+    font-variant-ligatures: contextual common-ligatures;
+  }
+  pre.code.nolig { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0, "dlig" 0; }
+  .panel.lilex pre.code { font-family: "Lilex", monospace; }
+  .panel.jbm pre.code { font-family: "JBMono", monospace; }
+  .cmt { color: var(--dim); }
+
+  /* single editable playground */
+  textarea#editor {
+    width: 100%; min-height: 84px; resize: vertical;
+    background: var(--panel); color: var(--fg); border: 1px solid var(--grid); border-radius: 8px;
+    font-family: "Lilex", monospace; font-size: 15px; padding: 12px 16px; margin-bottom: 14px;
+  }
+
+  /* gallery */
+  figure { margin: 0 0 26px; }
+  figure img {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--grid); border-radius: 8px; background: var(--panel);
+  }
+  figcaption { color: var(--dim); font-size: 13px; margin-top: 6px; }
+  figcaption b { color: var(--fg); font-weight: 500; }
+  a { color: var(--acc); text-decoration: none; }
+  footer { margin-top: 60px; color: var(--dim); font-size: 12px; border-top: 1px solid var(--grid); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1><span class="lx">Lilex</span> vs <span class="jb">JetBrains Mono</span></h1>
+  <div class="sub">同一段代码 · 同字号 · 同列宽（两者 advance 均为 600/1000 em）· 编程场景对比</div>
+
+  <table class="metrics">
+    <tr><th>指标 (units/em=1000)</th><th>Lilex v2.630</th><th>JetBrains Mono v2.304</th><th>差异</th></tr>
+    <tr><td>advance（列宽）</td><td class="num">600</td><td class="num">600</td><td>相同 → 同字号排版逐列对齐</td></tr>
+    <tr><td>x-height（小写字母高度）</td><td class="num">516</td><td class="num win">550</td><td class="win">JBM +6.6% → 同字号下字母更大更饱满</td></tr>
+    <tr><td>capHeight（大写高度）</td><td class="num">698</td><td class="num win">730</td><td class="win">JBM +4.6%</td></tr>
+    <tr><td>ascent / descent</td><td class="num">999 / -301</td><td class="num">1020 / -300</td><td>行高略有差异</td></tr>
+  </table>
+  <p class="note">结论先说：<b>观感差异主要来自 x-height</b>——同字号下 JBM 更"撑满行"，Lilex 更秀气、留白更多。连字覆盖也不同（见下方第 4 节）。</p>
+
+  <h2>① 实时对比（浏览器直接渲染本机字体）</h2>
+  <p class="note">拖动滑杆调字号 / 行高，切换字重、连字、主题。两侧文本完全相同。</p>
+
+  <div class="controls">
+    <label>字号 <input type="range" id="size" min="11" max="30" value="16"><output id="sizeOut">16px</output></label>
+    <label>行高 <input type="range" id="lh" min="120" max="220" value="155"><output id="lhOut">1.55</output></label>
+    <label>字重
+      <select id="weight">
+        <option value="400" selected>Regular</option>
+        <option value="500">Medium</option>
+        <option value="700">Bold</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="lig" checked> 连字 (calt/liga)</label>
+    <label><input type="checkbox" id="italic"> Italic</label>
+    <button id="theme">切换亮/暗</button>
+  </div>
+
+  <div class="duo">
+    <div class="panel lilex">
+      <div class="phead"><span class="name">Lilex</span><span class="meta">x-height 516 · cap 698</span></div>
+      <pre class="code" id="codeL"></pre>
+    </div>
+    <div class="panel jbm">
+      <div class="phead"><span class="name">JetBrains Mono</span><span class="meta">x-height 550 · cap 730</span></div>
+      <pre class="code" id="codeJ"></pre>
+    </div>
+  </div>
+
+  <h2>② 自己输入试试</h2>
+  <p class="note">改下面的文本，两侧同步更新（沿用上面的字号/字重/连字设置）。</p>
+  <textarea id="editor" spellcheck="false">0OoQ 1Il|! 5Ss 2Z 8B 9g q6 rn m
+-> => <- != === !== <= >= <== <=> |> <| :: ::= >>= <<=
+const f = (x: number) => x !== 0 ? x ?? 1 : 0x1F && 0b1010
+{} [] () <> /* */ // ## ** && || ++ -- ~~ ".." '``'</textarea>
+  <div class="duo">
+    <div class="panel lilex"><div class="phead"><span class="name">Lilex</span></div><pre class="code" id="liveL"></pre></div>
+    <div class="panel jbm"><div class="phead"><span class="name">JetBrains Mono</span></div><pre class="code" id="liveJ"></pre></div>
+  </div>
+
+  <h2>③ 静态渲染图（hb-view / HarfBuzz，与编辑器 shaping 一致）</h2>
+  <p class="note">浏览器和编辑器的 shaping 略有差别，这组图用 HarfBuzz 渲染，逐行校验过 <b>26 行代码宽度 0 偏差</b>、基线严格对齐。点击图片看原图。</p>
+
+  <figure>
+    <a href="out/01-side-by-side.png" target="_blank"><img src="out/01-side-by-side.png" alt="side by side" loading="lazy"></a>
+    <figcaption><b>01 · 并排</b> — 同一段 TypeScript，26px。整体观感：JBM 字母更大，Lilex 行间更松。</figcaption>
+  </figure>
+  <figure>
+    <a href="out/02-interleaved.png" target="_blank"><img src="out/02-interleaved.png" alt="interleaved" loading="lazy"></a>
+    <figcaption><b>02 · 逐行交替</b> — 奇数行 Lilex（标 L）、偶数行 JBM（标 j），同一列直接比字形。</figcaption>
+  </figure>
+  <figure>
+    <a href="out/03-glyphs.png" target="_blank"><img src="out/03-glyphs.png" alt="glyph zoo" loading="lazy"></a>
+    <figcaption><b>03 · 易混字符</b> — 0/O、1/I/l/|、5/S、2/Z、8/B + 标点 + 字母表（连字关闭）。两家 0 都带斜杠、l 都带弯尾；JBM 的 i/l 衬线更明显。</figcaption>
+  </figure>
+  <figure>
+    <a href="out/04-ligatures.png" target="_blank"><img src="out/04-ligatures.png" alt="ligatures" loading="lazy"></a>
+    <figcaption><b>04 · 连字对照</b> — 每组上行 ON / 下行 OFF。<b>差异点：JBM 把 |&gt; &lt;| 合成实心三角，&gt;&gt;= &lt;&lt;= 也连；Lilex 不连。</b>其余 -&gt; =&gt; === !== &lt;= &gt;= 等两家形状几乎一致。</figcaption>
+  </figure>
+  <figure>
+    <a href="out/05-overlay.png" target="_blank"><img src="out/05-overlay.png" alt="overlay" loading="lazy"></a>
+    <figcaption><b>05 · 叠加</b> — 红 = Lilex，青 = JBM，相加叠加：<b>白色 = 位置形状完全重合</b>。彩色残留处即差异字形（f、g、r、k、标点等）。</figcaption>
+  </figure>
+  <figure>
+    <a href="out/06-weights.png" target="_blank"><img src="out/06-weights.png" alt="weights" loading="lazy"></a>
+    <figcaption><b>06 · 全字重</b> — Thin → Bold + Italic。JBM 还有 ExtraLight / SemiBold / ExtraBold（本地已装全家族）。</figcaption>
+  </figure>
+
+  <footer>
+    生成脚本：<code>.scratch/font-compare/render.py</code>（venv: <code>.venv/bin/python render.py</code>）·
+    字体来自 <code>~/Library/Fonts/</code> · 静态图引擎 hb-view (HarfBuzz 15.2.0)
+  </footer>
+</div>
+
+<script>
+const CODE = `/* Lilex vs JetBrains Mono — same text, same size */
+interface Range<T extends number> {
+  readonly from: T
+  readonly to: T
+}
+
+export function clamp<T extends number>(
+  value: T,
+  { from, to }: Range<T>,
+): T {
+  return value < from ? from : value > to ? to : value
+}
+
+const hex = [0x00FF, 0x1AbC, 0b1010, 0o777]
+const truthy = a !== b && a <= b || a >= b
+const nullish = cache ??= new Map<string, T>()
+const arrow = (x: T) => (y: T) => x === y
+const bits = (x << 2) >> 1 & 0xFF | 0b0101 ^ ~x
+const path = \`~/dev/\${repo}/src/index.ts\`
+// ambiguity: 0O Il1 | 5S 2Z 8B 9g q6 rn m ,; :: =
+// brackets: {} [] () <> «» quotes: " ' \` ’ “ ”
+const re = /^[\\w.-]+@[a-z\\d]+\\.[a-z]{2,}$/i
+const nums = [1.0e-3, 0x1F, 0o17, 1_000_000, .5, 3.14159]
+type Fn = <A, B>(a: A) => (b: B) => Promise<A | B>
+const sel = items.filter(i => i.ok).map(i => i.id)
+export default class Store<S extends object> { #size = 0 }`;
+
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const highlight = s => esc(s).split("\n").map(l =>
+  l.trimStart().startsWith("//") || l.trimStart().startsWith("/*")
+    ? `<span class="cmt">${l}</span>` : l).join("\n");
+
+const $ = id => document.getElementById(id);
+$("codeL").innerHTML = $("codeJ").innerHTML = highlight(CODE);
+
+function syncLive() {
+  $("liveL").textContent = $("liveJ").textContent = $("editor").value;
+}
+function apply() {
+  const r = document.documentElement.style;
+  r.setProperty("--size", $("size").value + "px");
+  r.setProperty("--lh", ($("lh").value / 100).toFixed(2));
+  r.setProperty("--weight", $("weight").value);
+  $("sizeOut").textContent = $("size").value + "px";
+  $("lhOut").textContent = ($("lh").value / 100).toFixed(2);
+  document.querySelectorAll("pre.code").forEach(p => {
+    p.classList.toggle("nolig", !$("lig").checked);
+    p.style.fontStyle = $("italic").checked ? "italic" : "normal";
+  });
+  syncLive();
+}
+["size", "lh", "weight", "lig", "italic"].forEach(id =>
+  $(id).addEventListener("input", apply));
+$("editor").addEventListener("input", syncLive);
+$("theme").addEventListener("click", () => document.body.classList.toggle("light"));
+apply();
+</script>
+</body>
+</html>

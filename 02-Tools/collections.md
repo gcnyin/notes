@@ -15,8 +15,9 @@
 - ghostty。主要支持macos和linux，内置对nerd font的支持，避免有些字体不包含的显示问题。
 - windows terminal。没有内置对nerd font的支持，但仍是win平台唯一指定终端。
 
-- Sarasa Mono。最主要使用的编程字体。
-- Jetbrains Mono。使用第二多的字体，也是很多网页字体的首选。
+- Lilex。现在的主力编程字体（2026/12 起）。和 Jetbrains Mono 做过同文本对比后选定的，见 [对比笔记](Fonts/lilex-vs-jetbrains-mono.md)。
+- Sarasa Mono。曾经的主力编程字体，中英文 2:1 等宽仍是优势。
+- Jetbrains Mono。对比后落选但仍在用，也是很多网页字体的首选。
 - Cascadia Mono。微软官方出品，有支持nerd font的变种，搭配windows terminal使用。
 - Noto Sans CJK。谷歌和Adobe出品的东亚字体。经常作为cdn资源引入网页。
 

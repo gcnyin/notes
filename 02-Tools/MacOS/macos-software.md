@@ -148,7 +148,15 @@ brew install --cask vscodium
 
 ### 字体
 
-#### Sarasa Mono（主力编程字体）
+#### Lilex（主力编程字体，2026/12 起）
+
+```shell
+brew install --cask font-lilex
+```
+
+和 Jetbrains Mono 的对比见 `02-Tools/Fonts/lilex-vs-jetbrains-mono.md`。
+
+#### Sarasa Mono（曾经的主力，中英文 2:1 等宽）
 
 ```shell
 brew install --cask font-sarasa-gothic
