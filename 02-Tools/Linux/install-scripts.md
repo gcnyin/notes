@@ -1,6 +1,6 @@
 ---
 created: 2026-01-16
-updated: 2026-07-23
+updated: 2026-12-14
 ---
 # unix-like 装机脚本
 
@@ -122,8 +122,8 @@ sudo pacman -S zed
 # Arch/Manjaro
 sudo pacman -S ghostty
 
-# macOS
-brew install --cask ghostty
+# macOS / Windows 桌面终端已换 herdr（桌面版）：https://herdr.dev/download/
+# curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 
 # Ubuntu/Debian - 通过官方源
 # 参见 https://ghostty.org/docs/install/binary
@@ -150,7 +150,17 @@ snap install codium --classic
 
 ## 字体
 
-### Sarasa Mono（主力编程字体）
+### Lilex（主力编程字体，2026/12 起）
+
+```shell
+# macOS
+brew install --cask font-lilex
+
+# Linux：从 GitHub releases 下载 zip，取 ttf 安装到系统字体目录后刷新缓存
+# https://github.com/mishamyrt/Lilex/releases/download/2.630/Lilex.zip
+```
+
+### Sarasa Mono（曾经的主力编程字体）
 
 ```shell
 # Arch/Manjaro
@@ -176,7 +186,7 @@ brew install --cask font-jetbrains-mono
 # https://www.jetbrains.com/lp/mono/
 ```
 
-### Cascadia Mono（搭配 Windows Terminal）
+### Cascadia Mono（曾经搭配 Windows Terminal）
 
 ```shell
 # Arch (AUR)

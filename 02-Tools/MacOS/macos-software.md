@@ -1,6 +1,6 @@
 ---
 created: 2026-03-18
-updated: 2026-07-23
+updated: 2026-12-14
 ---
 # macOS 装机脚本
 
@@ -17,7 +17,7 @@ updated: 2026-07-23
 
 - zed（主力编辑器）
 - vscodium（vscode 替代）
-- iTerm2
+- herdr（桌面版，现用终端，2026/12 起）
 
 ## AI 工具
 
@@ -128,13 +128,21 @@ curl -f https://zed.dev/install.sh | sh
 brew install --cask zed
 ```
 
-### ghostty（终端）
+### herdr（桌面版，终端）
+
+macOS 上现在用的终端（2026/12 起），不再用 ghostty / iTerm2。官方下载页：https://herdr.dev/download/
+
+```shell
+curl -fsSL https://releases.herdr.dev/app/install.sh | sh
+```
+
+### ghostty（曾经的终端）
 
 ```shell
 brew install --cask ghostty
 ```
 
-换主题：
+换主题（Linux 上仍用 ghostty 时）：
 
 ```shell
 ghostty +list-themes
@@ -168,7 +176,7 @@ brew install --cask font-sarasa-gothic
 brew install --cask font-jetbrains-mono
 ```
 
-#### Cascadia Mono（搭配 Windows Terminal）
+#### Cascadia Mono（曾经搭配 Windows Terminal）
 
 ```shell
 brew install --cask font-cascadia-code

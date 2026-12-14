@@ -12,13 +12,14 @@
 - claude code，频繁爆出各种对中国用户甚至全世界用户的小动作，已弃用。
 - opencode。感觉相比上面几个没有什么特别之处。
 
-- ghostty。主要支持macos和linux，内置对nerd font的支持，避免有些字体不包含的显示问题。
-- windows terminal。没有内置对nerd font的支持，但仍是win平台唯一指定终端。
+- herdr 桌面版。macOS、Windows 现在的主力终端（2026/12 起）。
+- ghostty。Linux 上的终端，内置对nerd font的支持，避免有些字体不包含的显示问题；macOS 上已换 herdr。
+- windows terminal。没有内置对nerd font的支持，曾经的win平台终端，现在换 herdr 桌面版了。
 
 - Lilex。现在的主力编程字体（2026/12 起）。和 Jetbrains Mono 做过同文本对比后选定的，见 [对比笔记](Fonts/lilex-vs-jetbrains-mono.md)。
 - Sarasa Mono。曾经的主力编程字体，中英文 2:1 等宽仍是优势。
 - Jetbrains Mono。对比后落选但仍在用，也是很多网页字体的首选。
-- Cascadia Mono。微软官方出品，有支持nerd font的变种，搭配windows terminal使用。
+- Cascadia Mono。微软官方出品，有支持nerd font的变种，曾经搭配windows terminal使用。
 - Noto Sans CJK。谷歌和Adobe出品的东亚字体。经常作为cdn资源引入网页。
 
 - tmux。多屏编程的解决方案。用了很多年，值得信赖。

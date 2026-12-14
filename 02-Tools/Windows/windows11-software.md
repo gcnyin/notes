@@ -27,6 +27,7 @@
 - Rustup. `winget install Rustlang.Rustup`
 - Golang. `winget install GoLang.Go`
 - Dotnet. `winget install Microsoft.DotNet.SDK.10`
+- Herdr 桌面版（现用终端，2026/12 起）. https://herdr.dev/download/
 
 
 ## AI工具
@@ -37,5 +38,6 @@
 
 ## 字体
 
-- 更纱黑体. https://mirrors.tuna.tsinghua.edu.cn/github-release/be5invis/Sarasa-Gothic/
+- Lilex（现用主力编程字体，2026/12 起）. https://github.com/mishamyrt/Lilex/releases
+- 更纱黑体（曾经的主力编程字体）. https://mirrors.tuna.tsinghua.edu.cn/github-release/be5invis/Sarasa-Gothic/
 - Jetbrains Mono. https://github.com/JetBrains/JetBrainsMono/releases

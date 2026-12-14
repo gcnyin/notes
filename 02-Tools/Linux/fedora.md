@@ -1,6 +1,6 @@
 ---
 created: 2026-03-15
-updated: 2026-07-23
+updated: 2026-12-14
 ---
 # Fedora 装机脚本
 
@@ -125,7 +125,17 @@ sudo dnf install -y codium
 
 ## 字体
 
-### Sarasa Mono（主力编程字体）
+### Lilex（主力编程字体，2026/12 起）
+
+```shell
+# 从 GitHub releases 下载（zip 内含 ttf）
+wget https://github.com/mishamyrt/Lilex/releases/download/2.630/Lilex.zip
+sudo mkdir -p /usr/share/fonts/truetype/lilex
+# 解压后将 ttf 文件放入上述目录，再刷新字体缓存
+sudo fc-cache -fv
+```
+
+### Sarasa Mono（曾经的主力编程字体）
 
 ```shell
 # 从 GitHub releases 下载
@@ -141,7 +151,7 @@ sudo fc-cache -fv
 sudo dnf install -y jetbrains-mono-fonts-all
 ```
 
-### Cascadia Mono（搭配 Windows Terminal）
+### Cascadia Mono（曾经搭配 Windows Terminal）
 
 ```shell
 # 下载 Nerd Font 变体

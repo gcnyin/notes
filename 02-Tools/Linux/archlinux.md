@@ -1,6 +1,6 @@
 ---
 created: 2025-01-17
-updated: 2026-07-23
+updated: 2026-12-14
 ---
 # Arch / Manjaro 装机脚本
 
@@ -129,7 +129,16 @@ sudo pacman -S vscodium-bin
 
 ## 字体
 
-### Sarasa Mono（主力编程字体）
+### Lilex（主力编程字体，2026/12 起）
+
+```shell
+# 从 GitHub releases 下载（zip 内含 ttf），取 ttf 安装到系统字体目录后刷新缓存
+# https://github.com/mishamyrt/Lilex/releases/download/2.630/Lilex.zip
+sudo mkdir -p /usr/share/fonts/truetype/lilex
+sudo fc-cache -fv
+```
+
+### Sarasa Mono（曾经的主力编程字体）
 
 ```shell
 sudo pacman -S ttf-sarasa-gothic
@@ -141,7 +150,7 @@ sudo pacman -S ttf-sarasa-gothic
 sudo pacman -S ttf-jetbrains-mono
 ```
 
-### Cascadia Mono（搭配 Windows Terminal）
+### Cascadia Mono（曾经搭配 Windows Terminal）
 
 ```shell
 # 通过 AUR
