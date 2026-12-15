@@ -11,6 +11,7 @@
 - codex。直接yolo模式一把索。
 - claude code，频繁爆出各种对中国用户甚至全世界用户的小动作，已弃用。
 - opencode。感觉相比上面几个没有什么特别之处。
+- deepseek harness。搭配 [liguobao/ds-harness-remote](https://github.com/liguobao/ds-harness-remote) 插件与 app 非常好用，随时随地 vibe coding。
 
 - herdr 桌面版。macOS、Windows 现在的主力终端（2026/12 起）。
 - ghostty。Linux 上的终端，内置对nerd font的支持，避免有些字体不包含的显示问题；macOS 上已换 herdr。
